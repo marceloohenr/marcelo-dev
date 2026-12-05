@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import Projects from '../components/Projects';
+import { projects } from '../data/projects';
 
 afterEach(() => { cleanup(); vi.restoreAllMocks(); });
 
@@ -17,8 +18,9 @@ describe('adaptive project stack', () => {
     await waitFor(() => expect(container.querySelector('.project-stack-list')).toHaveClass('project-stack-list-layered'));
     act(() => { reduced = true; query.dispatchEvent(new Event('change')); });
     expect(container.querySelector('.project-stack-list')).toHaveClass('project-stack-list-flow');
-    expect(screen.getByRole('status')).toHaveTextContent('2 de 5 projetos');
-    expect(screen.getAllByRole('link', { name: /Abrir projeto/ })).toHaveLength(2);
+    const portfolioCount = projects.filter(project => project.category === 'Portfólio').length;
+    expect(screen.getByRole('status')).toHaveTextContent(`${portfolioCount} de ${projects.length} projetos`);
+    expect(screen.getAllByRole('link', { name: /Abrir projeto/ })).toHaveLength(portfolioCount);
     act(() => { reduced = false; query.dispatchEvent(new Event('change')); });
     await waitFor(() => expect(container.querySelector('.project-stack-list')).toHaveClass('project-stack-list-layered'));
     unmount();
@@ -32,7 +34,7 @@ describe('adaptive project stack', () => {
     });
     const { container } = render(<Projects />);
     await waitFor(() => expect(container.querySelector('.project-stack-list')).toHaveClass('project-stack-list-flow'));
-    expect(screen.getAllByRole('link', { name: /Abrir projeto/ })).toHaveLength(5);
+    expect(screen.getAllByRole('link', { name: /Abrir projeto/ })).toHaveLength(projects.length);
     cardHeight = 300;
     fireEvent(window, new Event('resize'));
     await waitFor(() => expect(container.querySelector('.project-stack-list')).toHaveClass('project-stack-list-layered'));

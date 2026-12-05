@@ -4,6 +4,7 @@ import {
   ArrowUpRight,
   BookImage,
   MonitorSmartphone,
+  ShoppingCart,
   UserRound,
 } from 'lucide-react';
 import Reveal from './Reveal';
@@ -26,6 +27,7 @@ const sortedProjects = [...projects].sort(
 const availableCategories = getAvailableProjectCategories(sortedProjects);
 const filters: ProjectFilter[] = ['Todos', ...availableCategories];
 const getCategoryIcon = (category: ProjectCategory) => {
+  if (category === 'E-commerce') return ShoppingCart;
   if (category.startsWith('Cat')) return BookImage;
   if (category === 'Sistemas') return MonitorSmartphone;
   return UserRound;

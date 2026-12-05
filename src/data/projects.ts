@@ -1,4 +1,4 @@
-const projectCategoryOrder = ['Portfólio', 'Catálogos', 'Sistemas'] as const;
+const projectCategoryOrder = ['Portfólio', 'E-commerce', 'Catálogos', 'Sistemas'] as const;
 
 export type ProjectCategory = (typeof projectCategoryOrder)[number];
 
@@ -17,6 +17,30 @@ interface ProjectRecord {
 }
 
 export const projects: ProjectRecord[] = [
+  {
+    id: 'canto-e-fibra',
+    title: 'Canto e Fibra',
+    category: 'E-commerce',
+    description: 'Loja online de alimentos e acessórios para aves e pets, com catálogo por espécie e Portal do Criador.',
+    previewImage: '/projects/canto-e-fibra-preview.webp',
+    projectUrl: 'https://cantoefibra.com/',
+    segment: 'Loja de aves e pets',
+    focus: 'Facilitar a descoberta de produtos e reunir informações para criadores',
+    technologies: ['React', 'TypeScript', 'TanStack Start'],
+    date: '2026-12-04',
+  },
+  {
+    id: 'gaby-mendanha-studio',
+    title: 'Gaby Mendanha Studio',
+    category: 'Portfólio',
+    description: 'Site profissional de um estúdio de estética, com apresentação dos procedimentos, localização e agendamento pelo WhatsApp.',
+    previewImage: '/projects/gaby-mendanha-preview.webp',
+    projectUrl: 'https://studio-gaby-mendanha.vercel.app/',
+    segment: 'Estética e beleza',
+    focus: 'Apresentar os procedimentos e facilitar o agendamento',
+    technologies: ['Astro', 'TypeScript', 'SEO'],
+    date: '2026-12-04',
+  },
   {
     id: 'ronaldo-leao-nutri',
     title: 'Ronaldo Leão',

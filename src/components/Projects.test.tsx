@@ -38,8 +38,8 @@ describe('Projects', () => {
     expect(screen.queryByRole('button', { name: /Projeto seguinte/i })).not.toBeInTheDocument();
     const projectLinks = screen.getAllByRole('link', { name: /Abrir projeto/i });
 
-    expect(projectLinks).toHaveLength(5);
-    expect(screen.getByRole('status')).toHaveTextContent('5 de 5 projetos');
+    expect(projectLinks).toHaveLength(7);
+    expect(screen.getByRole('status')).toHaveTextContent('7 de 7 projetos');
     expect(projectLinks[0].style.getPropertyValue('--stack-offset')).toBe('0px');
     expect(projectLinks[1].style.getPropertyValue('--stack-offset')).toBe('12px');
     expect(projectLinks[0].style.getPropertyValue('--stack-scale')).toBe('1');
@@ -54,12 +54,18 @@ describe('Projects', () => {
     expect(screen.queryByRole('heading', { name: 'Cosme Ra\u00E7\u00F5es' })).not.toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'Nuvle' })).not.toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'Monop\u00F3lio Pods' })).not.toBeInTheDocument();
-    expect(screen.getAllByRole('link', { name: /Abrir projeto/i })).toHaveLength(2);
-    expect(screen.getByRole('status')).toHaveTextContent('2 de 5 projetos');
+    expect(screen.getByRole('heading', { name: 'Gaby Mendanha Studio' })).toBeInTheDocument();
+    expect(screen.getAllByRole('link', { name: /Abrir projeto/i })).toHaveLength(3);
+    expect(screen.getByRole('status')).toHaveTextContent('3 de 7 projetos');
 
     fireEvent.click(screen.getByRole('button', { name: /Catálogos/i }));
-    expect(screen.getByRole('status')).toHaveTextContent('3 de 5 projetos');
+    expect(screen.queryByRole('heading', { name: 'Canto e Fibra' })).not.toBeInTheDocument();
+    expect(screen.getByRole('status')).toHaveTextContent('3 de 7 projetos');
+
+    fireEvent.click(screen.getByRole('button', { name: 'E-commerce' }));
+    expect(screen.getByRole('heading', { name: 'Canto e Fibra' })).toBeInTheDocument();
+    expect(screen.getByRole('status')).toHaveTextContent('1 de 7 projetos');
     fireEvent.click(screen.getByRole('button', { name: /Todos/i }));
-    expect(screen.getAllByRole('link', { name: /Abrir projeto/i })).toHaveLength(5);
+    expect(screen.getAllByRole('link', { name: /Abrir projeto/i })).toHaveLength(7);
   });
 });

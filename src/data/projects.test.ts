@@ -3,6 +3,6 @@ import { getAvailableProjectCategories, projects } from './projects';
 
 describe('projects data helpers', () => {
   it('returns only categories with published projects', () => {
-    expect(getAvailableProjectCategories(projects)).toEqual(['Portfólio', 'Catálogos']);
+    expect(getAvailableProjectCategories(projects)).toEqual(['Portfólio', 'E-commerce', 'Catálogos']);
   });
 });

@@ -36,9 +36,11 @@ describe('Multilingual pages', () => {
     expect(screen.getByRole('heading', { name: 'Great work starts with a clear process.' })).toBeInTheDocument();
     expect(within(container.querySelector('#inicio')!).getByRole('link', { name: /Discuss my project/ })).toHaveAttribute('href', expect.stringContaining('Hi%20Marcelo'));
     expect(container.textContent).not.toMatch(/Recife|Pernambuco|Pausar efeitos|Minha atuação|O objetivo|Ver projeto|Todos os direitos/);
-    expect(screen.getByRole('status')).toHaveTextContent('5 of 5 projects');
+    expect(screen.getByRole('status')).toHaveTextContent('7 of 7 projects');
     fireEvent.click(screen.getByRole('button', { name: /Catalogs/ }));
-    expect(screen.getByRole('status')).toHaveTextContent('3 of 5 projects');
+    expect(screen.getByRole('status')).toHaveTextContent('3 of 7 projects');
+    fireEvent.click(screen.getByRole('button', { name: 'E-commerce' }));
+    expect(screen.getByRole('status')).toHaveTextContent('1 of 7 projects');
     fireEvent.click(screen.getByRole('button', { name: 'Open menu' }));
     const dialog = screen.getByRole('dialog');
     expect(within(dialog).getByRole('link', { name: /Services/ })).toHaveAttribute('href', '#servicos');

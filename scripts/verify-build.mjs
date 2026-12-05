@@ -22,7 +22,9 @@ for (const language of languages) {
     assert.equal(document.querySelector(`link[hreflang="${code}"]`).href, `https://marcelodev.online${code === 'pt' ? '/' : `/${code}/`}`);
   }
   assert.equal(document.querySelectorAll('meta[property="og:locale:alternate"]').length, languages.length - 1);
-  assert.equal(document.querySelectorAll('.project-showcase').length, 5);
+  assert.equal(document.querySelectorAll('.project-showcase').length, 7);
+  assert.ok(document.querySelector('.project-showcase[href="https://cantoefibra.com/"]'));
+  assert.ok(document.querySelector('.project-showcase[href="https://studio-gaby-mendanha.vercel.app/"]'));
   assert.ok(document.querySelector('a[href="https://ronaldoleaonutri.online/"]'));
   assert.ok(document.querySelector('a[href="https://monopoliopods.com/"]'));
   assert.ok(!/Recife|Pernambuco|\/src\/assets\//i.test(html));
