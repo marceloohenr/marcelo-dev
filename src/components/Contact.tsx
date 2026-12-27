@@ -10,13 +10,13 @@ export default function Contact() {
   return (
     <section id="contato" aria-labelledby="contato-title" className="contact-section section-anchor" tabIndex={-1}>
       <div className="content-shell">
-        <Reveal><p className="eyebrow"><span>06</span> / {t('Sua ideia, nosso próximo projeto')}</p></Reveal>
+        <Reveal><p className="eyebrow"><span>07</span> / {t('Sua ideia, nosso próximo projeto')}</p></Reveal>
         <div className="contact-layout">
           <Reveal>
-            <h2 id="contato-title">{t('Vamos construir')}<br />{t('algo')} <span>{t('novo?')}</span></h2>
-            <p className="contact-copy">{t('Um site, uma interface ou um sistema para tirar sua ideia do papel. Me conta o que você tem em mente.')}</p>
+            <h2 id="contato-title">{t('Seu negócio merece uma presença digital profissional.')}</h2>
+            <p className="contact-copy">{t('Vamos transformar sua ideia em uma solução digital moderna, estratégica e preparada para conectar sua empresa aos seus clientes.')}</p>
             <div className="contact-actions">
-              <a href={buildWhatsappUrl(contactInfo.whatsappNumber, t(siteMetadata.budgetMessage))} target="_blank" rel="noopener noreferrer" className="btn-primary">{t('Conversar no WhatsApp')} <ArrowUpRight size={19} aria-hidden="true" /></a>
+              <a href={buildWhatsappUrl(contactInfo.whatsappNumber, t(siteMetadata.budgetMessage))} target="_blank" rel="noopener noreferrer" className="btn-primary">{t('Solicitar orçamento')} <ArrowUpRight size={19} aria-hidden="true" /></a>
               <a href={`mailto:${contactInfo.email}`} className="btn-text"><Mail size={17} aria-hidden="true" />{t('Enviar e-mail')}</a>
             </div>
             <p className="contact-location">{t(siteMetadata.finalAvailabilityLabel)}</p>

@@ -15,6 +15,8 @@ export function usePointerMotion(ref: RefObject<HTMLDivElement>, enabled: boolea
     const clearSpotlight = (element: HTMLElement | null) => {
       element?.style.removeProperty('--spot-x');
       element?.style.removeProperty('--spot-y');
+      element?.style.removeProperty('--tilt-x');
+      element?.style.removeProperty('--tilt-y');
       element?.removeAttribute('data-pointer-active');
     };
     const update = () => {
@@ -30,6 +32,10 @@ export function usePointerMotion(ref: RefObject<HTMLDivElement>, enabled: boolea
       if (hovered && rect) {
         hovered.style.setProperty('--spot-x', `${(x - rect.left).toFixed(1)}px`);
         hovered.style.setProperty('--spot-y', `${(y - rect.top).toFixed(1)}px`);
+        if (hovered.hasAttribute('data-tilt')) {
+          hovered.style.setProperty('--tilt-x', `${(0.5 - (y - rect.top) / rect.height) * 8}deg`);
+          hovered.style.setProperty('--tilt-y', `${((x - rect.left) / rect.width - 0.5) * 10}deg`);
+        }
         hovered.dataset.pointerActive = 'true';
       }
       previous = hovered;

@@ -1,38 +1,40 @@
 import type { LucideIcon } from 'lucide-react';
-import { Code2, PenTool, GitBranch, Search, Server, Workflow, MessageSquare, Rocket, ShieldCheck, RefreshCw } from 'lucide-react';
+import { Code2, PenTool, Database, Server, Workflow, MessageSquare, Rocket, ShieldCheck, ListChecks } from 'lucide-react';
 import { Css3Icon, Html5Icon, JavaScriptIcon, NextJsIcon, NodeJsIcon, ReactIcon, TailwindIcon, TypeScriptIcon } from '../components/TechIcons';
 
-type Icon = LucideIcon | typeof ReactIcon;
 interface TechnologyGroup {
   id: string;
   title: string;
-  description: string;
-  items: { name: string; icon: Icon }[];
+  items: { name: string; icon: LucideIcon | typeof ReactIcon | string }[];
 }
 
 export const technologyGroups: TechnologyGroup[] = [
-  { id: 'linguagens', title: 'A base de tudo.', description: 'Linguagens', items: [
+  { id: 'frontend', title: 'Frontend', items: [
+    { name: 'React', icon: ReactIcon }, { name: 'Next.js', icon: NextJsIcon },
     { name: 'TypeScript', icon: TypeScriptIcon }, { name: 'JavaScript', icon: JavaScriptIcon },
     { name: 'HTML5', icon: Html5Icon }, { name: 'CSS3', icon: Css3Icon },
+    { name: 'Tailwind CSS', icon: TailwindIcon },
   ] },
-  { id: 'interfaces', title: 'O que se sente.', description: 'Interfaces', items: [
-    { name: 'React', icon: ReactIcon }, { name: 'Tailwind CSS', icon: TailwindIcon }, { name: 'UI/UX', icon: PenTool },
+  { id: 'backend', title: 'Backend', items: [
+    { name: 'Node.js', icon: NodeJsIcon }, { name: 'PHP', icon: '/tech/php.svg' },
+    { name: 'APIs REST', icon: Workflow },
   ] },
-  { id: 'aplicacoes', title: 'O que faz funcionar.', description: 'Aplicações', items: [
-    { name: 'Next.js', icon: NextJsIcon }, { name: 'Node.js', icon: NodeJsIcon }, { name: 'Sistemas web', icon: Workflow },
+  { id: 'database', title: 'Banco de dados', items: [
+    { name: 'SQL', icon: Database },
   ] },
-  { id: 'entrega', title: 'Do código ao ar.', description: 'Entrega e qualidade', items: [
-    { name: 'Git', icon: GitBranch }, { name: 'Vite', icon: Code2 }, { name: 'VPS', icon: Server }, { name: 'SEO técnico', icon: Search },
+  { id: 'tools', title: 'Ferramentas', items: [
+    { name: 'Git', icon: '/tech/git.svg' }, { name: 'GitHub', icon: '/tech/github.svg' },
+    { name: 'Vite', icon: '/tech/vitejs.svg' }, { name: 'VPS', icon: Server },
   ] },
 ];
 
-interface ProcessStep { id: string; title: string; description: string; icon: Icon }
+interface ProcessStep { id: string; title: string; description: string; icon: LucideIcon }
 
 export const processSteps: ProcessStep[] = [
-  { id: 'entender', title: 'Entender', description: 'Uma conversa para conhecer seu negócio, seu público e o que precisa funcionar melhor.', icon: MessageSquare },
-  { id: 'planejar', title: 'Planejar', description: 'Organizar escopo, conteúdo e experiência antes de começar a construir.', icon: PenTool },
-  { id: 'desenvolver', title: 'Desenvolver', description: 'Transformar a direção visual em interfaces e funcionalidades feitas para o seu projeto.', icon: Code2 },
-  { id: 'testar', title: 'Testar', description: 'Conferir navegação, acessibilidade, velocidade e comportamento em diferentes telas.', icon: ShieldCheck },
-  { id: 'publicar', title: 'Publicar', description: 'Preparar o ambiente, colocar o projeto no ar e verificar se tudo está funcionando.', icon: Rocket },
-  { id: 'evoluir', title: 'Evoluir', description: 'Acompanhar o uso e conversar sobre ajustes e próximos passos conforme a necessidade.', icon: RefreshCw },
+  { id: 'descoberta', title: 'Descoberta', description: 'Conversamos sobre seu público, seus objetivos e o problema a resolver.', icon: MessageSquare },
+  { id: 'planejamento', title: 'Planejamento', description: 'Definimos o escopo, as funcionalidades, as prioridades e o prazo.', icon: ListChecks },
+  { id: 'design', title: 'Design', description: 'Desenho as telas e os caminhos de navegação com a identidade da sua marca.', icon: PenTool },
+  { id: 'desenvolvimento', title: 'Desenvolvimento', description: 'Implemento o frontend, o backend e as integrações que o projeto pede.', icon: Code2 },
+  { id: 'testes', title: 'Testes', description: 'Verifico acessibilidade, velocidade e funcionamento em diferentes telas.', icon: ShieldCheck },
+  { id: 'publicacao', title: 'Publicação', description: 'Coloco o projeto no ar, valido a entrega e combinamos os próximos passos.', icon: Rocket },
 ];

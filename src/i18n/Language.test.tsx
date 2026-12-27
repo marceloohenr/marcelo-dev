@@ -29,12 +29,12 @@ describe('Multilingual pages', () => {
 
   it('translates all sections, accessible labels, filters and contact messages', () => {
     const { container } = render(<LanguageContext.Provider value="en"><App /></LanguageContext.Provider>);
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Full StackDeveloper.');
-    expect(screen.getByRole('heading', { name: 'Design thinking. A developer’s perspective.' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('I turn ideas into digital experiences that deliver results.');
+    expect(screen.getByRole('heading', { name: "I'm Marcelo Henrique." })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Technology that serves the idea.' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Landing pages, websites and custom web projects.' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Great work starts with a clear process.' })).toBeInTheDocument();
-    expect(within(container.querySelector('#inicio')!).getByRole('link', { name: /Discuss my project/ })).toHaveAttribute('href', expect.stringContaining('Hi%20Marcelo'));
+    expect(within(container.querySelector('#inicio')!).getByRole('link', { name: /Request a quote/ })).toHaveAttribute('href', expect.stringContaining('Hi%20Marcelo'));
     expect(container.textContent).not.toMatch(/Recife|Pernambuco|Pausar efeitos|Minha atuação|O objetivo|Ver projeto|Todos os direitos/);
     expect(screen.getByRole('status')).toHaveTextContent('7 of 7 projects');
     fireEvent.click(screen.getByRole('button', { name: /Catalogs/ }));
@@ -52,8 +52,8 @@ describe('Multilingual pages', () => {
 
   it('has translations for the descriptions and goals in the existing data', () => {
     const copy = [
-      ...projects.flatMap(project => [project.description, project.focus]),
-      ...services.flatMap(service => [service.title, service.description]),
+      ...projects.flatMap(project => [project.description, project.focus, project.role]),
+      ...services.flatMap(service => [service.title, service.description, service.inquiry, ...service.deliverables]),
       ...processSteps.flatMap(step => [step.title, step.description]),
       ...serviceFaq.flatMap(item => [item.question, item.answer]),
     ];

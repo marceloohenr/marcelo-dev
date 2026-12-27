@@ -27,6 +27,6 @@ export const serviceFaq = [
   {
     id: 'contratar-desenvolvedor',
     question: 'Como contratar um desenvolvedor web para um projeto remoto?',
-    answer: 'Envie uma descrição do seu negócio, o objetivo do projeto e as funcionalidades que imagina. Atendo online clientes no Brasil e no exterior, com contato direto e alinhamento de escopo antes do desenvolvimento. Você pode conhecer meus projetos publicados e conversar comigo para avaliar os próximos passos.',
+    answer: 'Conte o que seu negócio faz, o objetivo do projeto e as funcionalidades que imagina. Atendo online quem busca desenvolvimento de sites em Recife, em outras cidades de Pernambuco, em todo o Brasil e no exterior. Combinamos o escopo e os próximos passos por WhatsApp ou e-mail.',
   },
 ] as const;

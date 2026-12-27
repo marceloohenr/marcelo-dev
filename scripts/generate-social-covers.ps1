@@ -42,8 +42,8 @@ function New-SocialCover {
     $canvas = New-Object System.Drawing.Rectangle 0, 0, 1200, 630
     $background = New-Object System.Drawing.Drawing2D.LinearGradientBrush(
       $canvas,
-      [System.Drawing.ColorTranslator]::FromHtml('#050509'),
-      [System.Drawing.ColorTranslator]::FromHtml('#101329'),
+      [System.Drawing.ColorTranslator]::FromHtml('#080D18'),
+      [System.Drawing.ColorTranslator]::FromHtml('#101827'),
       18
     )
     $graphics.FillRectangle($background, $canvas)
@@ -94,8 +94,8 @@ function New-SocialCover {
     $sitePath = New-RoundedPath -Rectangle $siteRect -Radius 18
     $siteBrush = New-Object System.Drawing.Drawing2D.LinearGradientBrush(
       $siteRect,
-      [System.Drawing.ColorTranslator]::FromHtml('#0b63f6'),
-      [System.Drawing.ColorTranslator]::FromHtml('#8424e8'),
+      [System.Drawing.ColorTranslator]::FromHtml('#2563EB'),
+      [System.Drawing.ColorTranslator]::FromHtml('#6045DF'),
       0
     )
     $graphics.FillPath($siteBrush, $sitePath)
@@ -149,12 +149,12 @@ function New-SocialCover {
 
 New-SocialCover `
   -OutputPath (Join-Path $projectRoot 'public\og-cover.png') `
-  -Role 'Desenvolvedor Full Stack' `
-  -Headline "Ideias que viram`nprodutos digitais." `
-  -Description 'Sites, landing pages e sistemas web sob medida com design, tecnologia e propósito.'
+  -Role 'Desenvolvedor Full Stack & UI/UX' `
+  -Headline "Experi$([char]0xea)ncias digitais`nque geram resultados." `
+  -Description "Sites, landing pages, cat$([char]0xe1)logos digitais e sistemas web para o seu neg$([char]0xf3)cio."
 
 New-SocialCover `
   -OutputPath (Join-Path $projectRoot 'public\og-cover-en.png') `
-  -Role 'Full Stack Developer' `
-  -Headline "Ideas turned into`ndigital products." `
-  -Description 'Websites, landing pages and custom web apps built with design, technology and purpose.'
+  -Role 'Full Stack Developer & UI/UX' `
+  -Headline "Digital experiences`nthat deliver results." `
+  -Description 'Websites, landing pages, digital catalogs and custom web apps for your business.'

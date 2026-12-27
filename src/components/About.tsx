@@ -1,7 +1,8 @@
 import { ArrowUpRight } from 'lucide-react';
 import { projects, getAvailableProjectCategories } from '../data/projects';
 import { contactInfo } from '../data/contact';
-import SectionHeading from './SectionHeading';
+import profilePortrait from '../assets/marcelo-perfil.webp';
+import illustratedLogo from '../assets/mh-avatar-seal.webp';
 import Reveal from './Reveal';
 import { useLanguage } from '../i18n/LanguageContext';
 
@@ -9,25 +10,25 @@ export default function About() {
   const { t } = useLanguage();
   return (
     <section id="sobre" className="section-shell section-anchor about-section" aria-labelledby="sobre-title" tabIndex={-1}>
-      <div className="content-shell">
-        <SectionHeading id="sobre-title" number="01" label={t('Quem está por trás')} title={t('Pensamento de design. Olhar de desenvolvedor.')} />
-        <div className="about-layout">
-          <Reveal>
-            <div className="about-copy">
-              <p className="about-lead">{t('Sou Marcelo Henrique.')}<br />{t('Conecto o que seu negócio precisa ao que as pessoas querem usar.')}</p>
-              <p>{t('Sou desenvolvedor web freelancer, com atuação em desenvolvimento full stack e UI/UX para clientes no Brasil e no mundo. Crio landing pages, sites institucionais, catálogos online e aplicações web personalizadas.')}</p>
-              <p>{t('Da interface ao funcionamento, meu foco é construir experiências claras, acessíveis e rápidas, com atenção ao visual e à base técnica de cada projeto.')}</p>
-              <a href={contactInfo.linkedinUrl} target="_blank" rel="noopener noreferrer" className="btn-text">{t('Meu perfil profissional')} <ArrowUpRight size={17} aria-hidden="true" /></a>
-            </div>
-          </Reveal>
-          <Reveal delay={80}>
-            <div className="about-facts">
-              <div><strong>{String(projects.length).padStart(2, '0')}</strong><span>{t('projetos publicados')}</span></div>
-              <div><strong>{String(getAvailableProjectCategories(projects).length).padStart(2, '0')}</strong><span>{t('categorias de projetos')}</span></div>
-              <div className="about-principle"><span className="eyebrow">{t('O que orienta cada entrega')}</span><p>{t('Clareza na experiência.')}<br />{t('Cuidado em cada detalhe.')}</p><span>Frontend · Backend · UI/UX</span></div>
-            </div>
-          </Reveal>
-        </div>
+      <div className="content-shell about-layout">
+        <Reveal className="portrait-frame">
+          <div className="portrait-photo">
+            <img src={profilePortrait} alt={t('Retrato de Marcelo Henrique')} width={640} height={853} loading="lazy" decoding="async" />
+          </div>
+          <img className="hero-brand-seal" src={illustratedLogo} alt={t('Logo ilustrada MH de Marcelo Henrique')} width={192} height={192} loading="lazy" decoding="async" />
+        </Reveal>
+        <Reveal className="about-copy" delay={80}>
+          <p className="eyebrow"><span>04</span> / {t('Quem está por trás')}</p>
+          <h2 id="sobre-title">{t('Sou Marcelo Henrique.')}</h2>
+          <p>{t('Desenvolvedor web freelancer com atuação em desenvolvimento Full Stack, interfaces digitais e soluções personalizadas.')}</p>
+          <p>{t('Meu trabalho combina tecnologia, design e experiência do usuário para desenvolver soluções digitais que atendam às necessidades de cada negócio.')}</p>
+          <p>{t('Atuo desde a concepção visual até a implementação técnica, buscando entregar projetos responsivos, organizados, rápidos e preparados para crescer.')}</p>
+          <div className="about-facts">
+            <span><strong>{projects.length}</strong>{t('projetos publicados')}</span>
+            <span><strong>{getAvailableProjectCategories(projects).length}</strong>{t('categorias de projetos')}</span>
+          </div>
+          <a href={contactInfo.linkedinUrl} target="_blank" rel="noopener noreferrer" className="btn-text">{t('Meu perfil profissional')} <ArrowUpRight size={17} aria-hidden="true" /></a>
+        </Reveal>
       </div>
     </section>
   );

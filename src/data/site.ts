@@ -1,17 +1,16 @@
 export const siteMetadata = {
   personName: 'Marcelo Henrique',
   brandName: 'Marcelo Henrique Dev',
-  role: 'Desenvolvedor Full Stack e UI/UX',
-  title: 'Criação de Sites e Landing Pages | Marcelo Henrique',
+  role: 'Desenvolvedor Full Stack & UI/UX',
+  title: 'Marcelo Henrique | Desenvolvedor Web e Criação de Sites',
   shortTitle: 'Marcelo Henrique Dev',
-  description: 'Desenvolvedor web freelancer para criar landing pages, sites responsivos e sistemas sob medida com React e UI/UX. Projetos online no Brasil e no mundo.',
+  description: 'Desenvolvedor web freelancer especializado em criação de sites profissionais, landing pages, catálogos digitais e sistemas web. Veja projetos e peça um orçamento.',
   canonicalUrl: 'https://marcelodev.online/',
   siteName: 'Marcelo Henrique Dev - Desenvolvimento Web',
-  ogImageUrl: 'https://marcelodev.online/og-cover.svg',
   language: 'pt-BR',
   locale: 'pt_BR',
-  themeColor: '#050509',
-  budgetMessage: 'Olá, Marcelo! Quero conversar sobre um projeto e entender como você pode me ajudar.',
+  themeColor: '#080D18',
+  budgetMessage: 'Olá, Marcelo! Conheci seu portfólio e gostaria de solicitar um orçamento para um projeto web.',
   projectsEyebrow: 'Projetos em destaque',
   projectsTitle: 'Projetos que transformam ideias em produtos.',
   projectsDescription: 'Uma seleção de experiências digitais que desenvolvi, do conceito à entrega. Design, tecnologia e propósito em cada projeto.',
@@ -25,8 +24,9 @@ export const siteMetadata = {
 } as const;
 
 export const navigationItems = [
-  { id: 'inicio', label: 'Início' }, { id: 'sobre', label: 'Sobre' },
-  { id: 'stack', label: 'Tecnologias' }, { id: 'projetos', label: 'Projetos' },
-  { id: 'servicos', label: 'Serviços' }, { id: 'processo', label: 'Processo' },
-  { id: 'diferenciais', label: 'Diferenciais' }, { id: 'contato', label: 'Contato' },
+  { id: 'inicio', label: 'Início' }, { id: 'projetos', label: 'Projetos' },
+  { id: 'servicos', label: 'Serviços' }, { id: 'stack', label: 'Tecnologias' },
+  { id: 'sobre', label: 'Sobre' }, { id: 'processo', label: 'Processo' },
+  { id: 'diferenciais', label: 'Diferenciais' }, { id: 'duvidas', label: 'Dúvidas' },
+  { id: 'contato', label: 'Contato' },
 ] as const;

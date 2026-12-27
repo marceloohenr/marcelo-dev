@@ -1,41 +1,46 @@
 import type { LucideIcon } from 'lucide-react';
-import { BookImage, Building2, Monitor } from 'lucide-react';
+import { PanelsTopLeft, Building2, ShoppingBag, PanelLeft } from 'lucide-react';
 
 interface Service {
   id: string;
-  eyebrow: string;
   title: string;
   description: string;
   deliverables: string[];
   icon: LucideIcon;
+  inquiry: string;
 }
 
 export const services: Service[] = [
   {
+    id: 'landing-pages',
+    title: 'Landing pages',
+    description: 'Apresente sua oferta em uma página que orienta o visitante até o contato ou agendamento.',
+    deliverables: ['Página de campanha', 'Chamadas para ação', 'Contato via WhatsApp'],
+    icon: PanelsTopLeft,
+    inquiry: 'Olá, Marcelo! Gostaria de um orçamento para uma landing page. Podemos conversar sobre minha campanha?',
+  },
+  {
     id: 'sites-profissionais',
-    eyebrow: 'Presença digital',
-    title: 'Criação de sites e landing pages',
-    description:
-      'Landing pages para campanhas, sites institucionais e portfólios responsivos. Design UI/UX, carregamento rápido e estrutura pensada para transformar visitas em contatos.',
-    deliverables: ['Institucionais', 'Landing pages', 'Portfólios profissionais'],
+    title: 'Sites institucionais',
+    description: 'Mostre o que sua empresa faz, apresente seus serviços e facilite o contato com novos clientes.',
+    deliverables: ['Presença digital', 'Portfólios profissionais', 'SEO técnico'],
     icon: Building2,
+    inquiry: 'Olá, Marcelo! Quero criar um site institucional para minha empresa. Podemos conversar sobre o orçamento?',
   },
   {
     id: 'catalogos-online',
-    eyebrow: 'Produtos e vendas',
-    title: 'Catálogos online',
-    description:
-      'Vitrines digitais e catálogos online com UI/UX, organização por categorias e navegação simples para melhorar o atendimento comercial.',
+    title: 'Catálogos digitais',
+    description: 'Organize produtos em uma vitrine fácil de explorar e receba pedidos pelo WhatsApp.',
     deliverables: ['Vitrines digitais', 'Catálogos por categoria', 'Busca e filtros'],
-    icon: BookImage,
+    icon: ShoppingBag,
+    inquiry: 'Olá, Marcelo! Quero um catálogo digital para meus produtos com pedidos pelo WhatsApp. Quanto custaria?',
   },
   {
     id: 'sistemas-web',
-    eyebrow: 'Operação e gestão',
     title: 'Sistemas web personalizados',
-    description:
-      'Desenvolvimento de sistemas web personalizados, dashboards e painéis administrativos com React, TypeScript e interfaces escaláveis.',
+    description: 'Simplifique o dia a dia da equipe com aplicações, painéis e integrações sob medida.',
     deliverables: ['Áreas internas', 'Dashboards', 'Fluxos sob medida'],
-    icon: Monitor,
+    icon: PanelLeft,
+    inquiry: 'Olá, Marcelo! Preciso de um sistema web personalizado. Podemos conversar sobre os requisitos e o orçamento?',
   },
 ];

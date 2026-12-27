@@ -7,7 +7,7 @@ import BrandMark from './BrandMark';
 import LanguageSwitcher from './LanguageSwitcher';
 import { useLanguage } from '../i18n/LanguageContext';
 
-const desktopIds = new Set(['sobre', 'stack', 'projetos', 'servicos', 'contato']);
+const desktopIds = new Set(['projetos', 'servicos', 'stack', 'sobre', 'processo', 'contato']);
 
 export default function Navbar() {
   const { t } = useLanguage();
@@ -15,6 +15,7 @@ export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('inicio');
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const progressRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const destinationRef = useRef<string | null>(null);
 
@@ -48,21 +49,28 @@ export default function Navbar() {
 
   useEffect(() => {
     let frame = 0;
+    const sections = navigationItems
+      .map(item => document.getElementById(item.id))
+      .filter((element): element is HTMLElement => element !== null)
+      .reverse();
     const update = () => {
       frame = 0;
       setIsScrolled(window.scrollY > 24);
       const probe = Math.min(window.innerHeight * 0.2, 180);
-      const sections = navigationItems
-        .map(item => document.getElementById(item.id))
-        .filter((element): element is HTMLElement => element !== null);
-      const current = [...sections].reverse().find(section => section.getBoundingClientRect().top <= probe);
+      const remaining = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = remaining > 0 ? Math.min(1, Math.max(0, window.scrollY / remaining)) : 0;
+      const current = sections.find(section => section.getBoundingClientRect().top <= probe);
       setActiveSection(current?.id ?? 'inicio');
+      if (progressRef.current) progressRef.current.style.transform = `scaleX(${progress})`;
     };
     const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+    const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(schedule) : null;
+    observer?.observe(document.body);
     schedule();
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', schedule);
     return () => {
+      observer?.disconnect();
       cancelAnimationFrame(frame);
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('resize', schedule);
@@ -112,8 +120,13 @@ export default function Navbar() {
 
   return (
     <header className={`navbar ${isScrolled ? 'navbar-scrolled' : ''}`}>
+      <div className="reading-progress" aria-hidden="true" ref={progressRef} />
       <div className="content-shell navbar-bar">
-        <a className="brand-link" href="#inicio" aria-label={t('Marcelo Henrique, início')}><BrandMark /><span className="nav-brand-name">Marcelo Henrique<small>FULL STACK DEVELOPER</small></span></a>
+        <a className="brand-link" href="#inicio">
+          <BrandMark />
+          <span className="nav-brand-name">{siteMetadata.personName}<small>{t(siteMetadata.role)}</small></span>
+          <span className="sr-only">{t('Início')}</span>
+        </a>
         <nav aria-label={t('Navegação principal')} className="navbar-desktop">
           {navigationItems.filter(item => desktopIds.has(item.id)).map(item => <a key={item.id} href={`#${item.id}`} className="nav-link" aria-current={activeSection === item.id ? 'location' : undefined}>{t(item.label)}</a>)}
         </nav>

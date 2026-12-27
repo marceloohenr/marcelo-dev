@@ -31,7 +31,7 @@ export default function LanguageSwitcher() {
     }} onBlur={event => {
       if (!event.currentTarget.contains(event.relatedTarget)) event.currentTarget.open = false;
     }}>
-      <summary className="language-switch" aria-label={`${t('Escolher idioma')}: ${locales[language].label}`}>
+      <summary className="language-switch" aria-label={`${language.toUpperCase()} · ${t('Escolher idioma')}: ${locales[language].label}`}>
         <Languages size={16} aria-hidden="true" /><span>{language.toUpperCase()}</span>
       </summary>
       <nav className="language-options" aria-label={t('Idiomas')}>

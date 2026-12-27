@@ -1,22 +1,7 @@
-import type { LucideIcon } from 'lucide-react';
-import { LayoutTemplate, MessageCircle, Sparkles } from 'lucide-react';
+import { Code2, PenTool, TrendingUp } from 'lucide-react';
 
-interface HeroProof {
-  icon: LucideIcon;
-  label: string;
-}
-
-export const heroProofs: HeroProof[] = [
-  {
-    icon: MessageCircle,
-    label: 'Contato direto',
-  },
-  {
-    icon: LayoutTemplate,
-    label: 'Estrutura bem organizada',
-  },
-  {
-    icon: Sparkles,
-    label: 'Visual bem resolvido',
-  },
-];
+export const heroProofs = [
+  { icon: PenTool, label: 'Design', description: 'Interfaces intuitivas e únicas.' },
+  { icon: Code2, label: 'Tecnologia', description: 'Do frontend às integrações.' },
+  { icon: TrendingUp, label: 'Resultado', description: 'Mais caminhos até seus clientes.' },
+] as const;

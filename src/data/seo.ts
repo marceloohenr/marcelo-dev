@@ -11,17 +11,17 @@ const searchCopy: Record<Language, { title: string; description: string; shareTi
   pt: {
     title: siteMetadata.title,
     description: siteMetadata.description,
-    shareTitle: 'Marcelo Henrique | Sites, Landing Pages e Sistemas Web',
-    shareDescription: 'Transformo ideias em experiências digitais modernas: sites, landing pages, catálogos e sistemas web sob medida. Conheça meu portfólio.',
+    shareTitle: 'Marcelo Henrique | Desenvolvedor Full Stack & UI/UX',
+    shareDescription: 'Conheça os sites, landing pages, catálogos digitais e sistemas web que desenvolvo para empresas. Veja os projetos e solicite um orçamento.',
     role: siteMetadata.role,
     catalog: 'Serviços de desenvolvimento web',
     portfolio: 'Portfólio de projetos web',
   },
   en: {
-    title: 'Freelance Web Developer & Landing Pages | Marcelo Henrique',
-    description: 'Hire a freelance web developer for custom landing pages, responsive websites and React web applications. UI/UX and technical SEO for clients worldwide.',
-    shareTitle: 'Marcelo Henrique | Websites, Landing Pages & Web Apps',
-    shareDescription: 'I turn ideas into polished digital experiences: websites, landing pages, online catalogs and custom web applications. Explore my portfolio.',
+    title: 'Freelance Full Stack Web Developer | Marcelo Henrique',
+    description: 'Hire a freelance web developer for business websites, landing pages, digital catalogs and custom web applications. Explore my work and request a quote.',
+    shareTitle: 'Marcelo Henrique | Full Stack Developer & UI/UX',
+    shareDescription: 'Explore my websites, landing pages, digital catalogs and web apps for businesses worldwide. Get a quote for your project.',
     role: 'Full Stack Developer & UI/UX', catalog: 'Web development services', portfolio: 'Web project portfolio',
   },
 };
@@ -30,7 +30,7 @@ export function getSeo(language: Language) {
   const t = (text: string) => translate(text, language);
   const url = absolute(languagePath(language));
   const { title, description, shareTitle, shareDescription, role, catalog, portfolio } = searchCopy[language];
-  const image = absolute(language === 'pt' ? '/og-cover.png?v=2' : `/og-cover-${language}.png?v=2`);
+  const image = absolute(language === 'pt' ? '/og-cover.png?v=3' : `/og-cover-${language}.png?v=3`);
   const imageAlt = `${siteMetadata.personName} - ${role}`;
   const lang = locales[language].htmlLang;
   const sameAs = [contactInfo.githubUrl, contactInfo.linkedinUrl, contactInfo.instagramUrl];
@@ -60,7 +60,8 @@ export function getSeo(language: Language) {
     '@graph': [
       {
         '@type': 'WebPage', '@id': `${url}#page`, url, name: title, description,
-        inLanguage: lang, isPartOf: { '@id': `${url}#website` }, about: { '@id': `${baseUrl}#business` },
+        inLanguage: lang, isPartOf: { '@id': `${url}#website` }, about: { '@id': `${baseUrl}#person` },
+        mainEntity: { '@id': `${url}#portfolio` },
       },
       {
         '@type': 'WebSite', '@id': `${url}#website`, url, name: siteMetadata.brandName,
@@ -70,7 +71,7 @@ export function getSeo(language: Language) {
         '@type': 'Person', '@id': `${baseUrl}#person`, name: siteMetadata.personName,
         url: baseUrl, jobTitle: role,
         email: contactInfo.email, sameAs, knowsLanguage: ['Portuguese', 'English'],
-        knowsAbout: ['Web development', 'React', 'TypeScript', 'UI/UX', 'Technical SEO'],
+        knowsAbout: ['Full Stack', 'React', 'TypeScript', 'UI/UX', t('SEO técnico'), ...services.map(service => t(service.title))],
       },
       {
         '@type': 'Organization', '@id': `${baseUrl}#business`, name: siteMetadata.brandName,
@@ -97,7 +98,7 @@ export function getSeo(language: Language) {
           '@type': 'ListItem', position: index + 1,
           item: {
             '@type': 'CreativeWork', name: project.title, url: project.projectUrl,
-            description: t(project.description), image: absolute(project.previewImage),
+            description: t(project.description), image: absolute(project.previewImage), genre: t(project.category),
             author: { '@id': `${baseUrl}#person` },
           },
         })),

@@ -2,25 +2,26 @@ import { useEffect, useRef, useState } from 'react';
 import { useReducedMotion } from './useReducedMotion';
 
 const clamp = (value: number, min = 0, max = 1) => Math.min(Math.max(value, min), max);
+// scroll-margin is measurable even when the card is in normal flow.
+const stickyTop = (card: HTMLElement) => Number.parseFloat(getComputedStyle(card).scrollMarginTop) || 0;
 
 export function useProjectStack(count: number, filter: string) {
   const listRef = useRef<HTMLDivElement>(null);
-  const projectRefs = useRef<Array<HTMLAnchorElement | null>>([]);
+  const projectRefs = useRef<Array<HTMLElement | null>>([]);
   const reducedMotion = useReducedMotion();
-  const [cardsFit, setCardsFit] = useState(true);
+  const [cardsFit, setCardsFit] = useState(false);
   const enabled = count > 1 && cardsFit && !reducedMotion;
 
   useEffect(() => {
-    const cards = projectRefs.current.slice(0, count).filter((card): card is HTMLAnchorElement => card !== null);
+    const cards = projectRefs.current.slice(0, count).filter((card): card is HTMLElement => card !== null);
     let frame = 0;
     let disposed = false;
     const measure = () => {
       frame = 0;
       if (disposed) return;
-      const height = window.visualViewport?.height ?? window.innerHeight;
-      const baseTop = window.innerWidth >= 1024 ? clamp(window.innerHeight * 0.085, 86.4, 108.8) : 80;
+      const height = Math.min(window.visualViewport?.height ?? window.innerHeight, window.innerHeight);
       // Natural height, not transformed bounds: scaling must never change the fit decision.
-      setCardsFit(cards.every((card, index) => card.offsetHeight + baseTop + Math.min(index, 4) * 12 + 16 <= height));
+      setCardsFit(cards.every(card => card.offsetHeight + stickyTop(card) + 16 <= height));
     };
     const schedule = () => { if (!disposed && !frame) frame = requestAnimationFrame(measure); };
     const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(schedule) : null;
@@ -40,7 +41,7 @@ export function useProjectStack(count: number, filter: string) {
 
   useEffect(() => {
     const list = listRef.current;
-    const cards = projectRefs.current.slice(0, count).filter((card): card is HTMLAnchorElement => card !== null);
+    const cards = projectRefs.current.slice(0, count).filter((card): card is HTMLElement => card !== null);
     let frame = 0;
     let idleTimer: ReturnType<typeof setTimeout> | undefined;
     let nearViewport = true;
@@ -68,10 +69,7 @@ export function useProjectStack(count: number, filter: string) {
     if (!enabled || !list) return () => revealObserver?.disconnect();
 
     const measureTops = () => {
-      stickyTops = cards.map((card, index) => {
-        const top = Number.parseFloat(getComputedStyle(card).top);
-        return Number.isFinite(top) ? top : 88 + Math.min(index, 4) * 12;
-      });
+      stickyTops = cards.map(stickyTop);
     };
     const update = () => {
       frame = 0;
@@ -87,7 +85,7 @@ export function useProjectStack(count: number, filter: string) {
       });
     };
     const schedule = () => {
-      if (!nearViewport) return;
+      if (!nearViewport || document.hidden) return;
       if (!frame) frame = requestAnimationFrame(update);
       clearTimeout(idleTimer);
       idleTimer = setTimeout(() => cards.forEach(card => { card.style.willChange = 'auto'; }), 180);
@@ -98,6 +96,7 @@ export function useProjectStack(count: number, filter: string) {
       if (nearViewport) schedule();
     }, { rootMargin: '200px' }) : null;
     visibilityObserver?.observe(list);
+    document.addEventListener('visibilitychange', schedule);
     measureTops();
     schedule();
     window.addEventListener('scroll', schedule, { passive: true });
@@ -106,6 +105,7 @@ export function useProjectStack(count: number, filter: string) {
       cancelAnimationFrame(frame);
       clearTimeout(idleTimer);
       visibilityObserver?.disconnect();
+      document.removeEventListener('visibilitychange', schedule);
       revealObserver?.disconnect();
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('resize', onResize);

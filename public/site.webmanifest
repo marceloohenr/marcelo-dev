@@ -6,8 +6,8 @@
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#050509",
-  "theme_color": "#050509",
+  "background_color": "#080D18",
+  "theme_color": "#080D18",
   "orientation": "portrait-primary",
   "categories": ["business", "productivity", "developer", "portfolio"],
   "icons": [

@@ -7,7 +7,7 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const dist = resolve(root, 'dist');
 const template = await readFile(resolve(dist, 'index.html'), 'utf8');
 const manifest = JSON.parse(await readFile(resolve(dist, '.vite/manifest.json'), 'utf8'));
-const server = await createServer({ root, server: { middlewareMode: true, hmr: false }, appType: 'custom' });
+const server = await createServer({ root, mode: 'production', server: { middlewareMode: true, hmr: false }, appType: 'custom' });
 
 try {
   const { renderPage, supportedLanguages, locales } = await server.ssrLoadModule('/src/entry-server.tsx');

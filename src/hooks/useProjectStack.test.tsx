@@ -20,7 +20,7 @@ describe('adaptive project stack', () => {
     expect(container.querySelector('.project-stack-list')).toHaveClass('project-stack-list-flow');
     const portfolioCount = projects.filter(project => project.category === 'Portfólio').length;
     expect(screen.getByRole('status')).toHaveTextContent(`${portfolioCount} de ${projects.length} projetos`);
-    expect(screen.getAllByRole('link', { name: /Abrir projeto/ })).toHaveLength(portfolioCount);
+    expect(screen.getAllByRole('link', { name: /Ver projeto/ })).toHaveLength(portfolioCount);
     act(() => { reduced = false; query.dispatchEvent(new Event('change')); });
     await waitFor(() => expect(container.querySelector('.project-stack-list')).toHaveClass('project-stack-list-layered'));
     unmount();
@@ -34,7 +34,7 @@ describe('adaptive project stack', () => {
     });
     const { container } = render(<Projects />);
     await waitFor(() => expect(container.querySelector('.project-stack-list')).toHaveClass('project-stack-list-flow'));
-    expect(screen.getAllByRole('link', { name: /Abrir projeto/ })).toHaveLength(projects.length);
+    expect(screen.getAllByRole('link', { name: /Ver projeto/ })).toHaveLength(projects.length);
     cardHeight = 300;
     fireEvent(window, new Event('resize'));
     await waitFor(() => expect(container.querySelector('.project-stack-list')).toHaveClass('project-stack-list-layered'));

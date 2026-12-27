@@ -23,11 +23,23 @@ for (const language of languages) {
   }
   assert.equal(document.querySelectorAll('meta[property="og:locale:alternate"]').length, languages.length - 1);
   assert.equal(document.querySelectorAll('.project-showcase').length, 7);
-  assert.ok(document.querySelector('.project-showcase[href="https://cantoefibra.com/"]'));
-  assert.ok(document.querySelector('.project-showcase[href="https://studio-gaby-mendanha.vercel.app/"]'));
+  assert.ok(document.querySelector('.project-showcase a[href="https://cantoefibra.com/"]'));
+  assert.ok(document.querySelector('.project-showcase a[href="https://studio-gaby-mendanha.vercel.app/"]'));
   assert.ok(document.querySelector('a[href="https://ronaldoleaonutri.online/"]'));
   assert.ok(document.querySelector('a[href="https://monopoliopods.com/"]'));
-  assert.ok(!/Recife|Pernambuco|\/src\/assets\//i.test(html));
+  assert.ok(!html.includes('/src/assets/'));
+  const remoteAnswer = document.querySelector('#contratar-desenvolvedor p');
+  assert.ok(remoteAnswer);
+  if (language === 'pt') {
+    assert.match(remoteAnswer.textContent, /Recife.*Pernambuco/);
+    assert.doesNotMatch(html.replace(remoteAnswer.textContent, ''), /Recife|Pernambuco/i);
+  } else assert.doesNotMatch(html, /Recife|Pernambuco/i);
+  assert.equal(document.querySelectorAll('#servicos .service-card').length, 4);
+  assert.equal(document.querySelectorAll('#processo ol > li').length, 6);
+  assert.equal(document.querySelector('link[rel="preload"][as="image"]').href, document.querySelector('#inicio .project-preview img').src);
+  for (const link of document.querySelectorAll('a[href^="#"]')) {
+    assert.ok(document.getElementById(link.hash.slice(1)), `Missing target: ${link.hash}`);
+  }
   assert.ok(!document.querySelector('.motion-toggle'));
   const serviceCopy = { pt: 'projetos web sob medida', en: 'custom web projects' };
   assert.ok(document.querySelector('#servicos').textContent.includes(serviceCopy[language]));
@@ -48,6 +60,10 @@ for (const language of languages) {
   assert.equal(document.querySelector('meta[property="og:image:type"]').content, 'image/png');
   assert.ok(document.querySelector('meta[property="og:title"]').content.includes('Marcelo Henrique'));
   const catalog = schema['@graph'].find(item => item['@type'] === 'Organization').hasOfferCatalog;
+  assert.equal(catalog.itemListElement.length, 4);
+  const portfolio = schema['@graph'].find(item => item['@type'] === 'ItemList');
+  assert.deepEqual(portfolio.itemListElement.map(entry => entry.item.url),
+    [...document.querySelectorAll('.project-showcase a')].map(link => link.getAttribute('href')));
   for (const offer of catalog.itemListElement) {
     assert.ok(document.getElementById(new URL(offer.itemOffered.url).hash.slice(1)));
   }

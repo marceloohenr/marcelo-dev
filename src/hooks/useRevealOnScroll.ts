@@ -7,28 +7,25 @@ export const useRevealOnScroll = <T extends HTMLElement>(
 ) => {
   const ref = useRef<T | null>(null);
   const reducedMotion = useReducedMotion();
-  const [isVisible, setIsVisible] = useState(reducedMotion);
+  // The server and first client render always expose the content.
+  const [isVisible, setIsVisible] = useState(true);
+  const entered = useRef(false);
 
   useEffect(() => {
-    if (isVisible) {
-      return;
-    }
-
     const element = ref.current;
-    if (!element) {
-      return;
-    }
+    if (!element || entered.current) return;
 
-    if (reducedMotion || typeof IntersectionObserver === 'undefined') {
+    if (reducedMotion || typeof IntersectionObserver === 'undefined' || element.getBoundingClientRect().top < window.innerHeight) {
       setIsVisible(true);
       return;
     }
 
-    // Observa o elemento e libera a animação só quando ele entra na área visível.
+    setIsVisible(false);
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
+            entered.current = true;
             setIsVisible(true);
             observer.unobserve(entry.target);
           }
@@ -43,7 +40,7 @@ export const useRevealOnScroll = <T extends HTMLElement>(
 
     observer.observe(element);
     return () => observer.disconnect();
-  }, [isVisible, reducedMotion, rootMargin, threshold]);
+  }, [reducedMotion, rootMargin, threshold]);
 
   return { ref, isVisible };
 };

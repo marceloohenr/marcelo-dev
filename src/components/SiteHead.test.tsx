@@ -27,7 +27,7 @@ describe('SiteHead', () => {
     );
     expect(document.head.querySelector('meta[property="og:image"]')).toHaveAttribute(
       'content',
-      'https://marcelodev.online/og-cover.png?v=2'
+      'https://marcelodev.online/og-cover.png?v=3'
     );
   });
 });

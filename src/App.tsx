@@ -3,6 +3,7 @@ import SiteHead from './components/SiteHead';
 import Hero from './components/Hero';
 import Projects from './components/Projects';
 import Services from './components/Services';
+import ServiceFaq from './components/ServiceFaq';
 import About from './components/About';
 import TechnologyStack from './components/TechnologyStack';
 import Process from './components/Process';
@@ -27,11 +28,12 @@ function App() {
       {/* Blocos principais da página inicial */}
       <main id="conteudo-principal" tabIndex={-1}>
         <Hero />
-        <About />
-        <TechnologyStack />
         <Projects />
         <Services />
+        <TechnologyStack />
+        <About />
         <Process />
+        <ServiceFaq />
         <Contact />
       </main>
       <Footer />

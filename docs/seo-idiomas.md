@@ -1,5 +1,31 @@
 # SEO e idiomas - validacao local
 
+## Atualizacao comercial de 27/12/2026
+
+Esta secao substitui os numeros e a regra regional do relatorio de setembro.
+
+- Somente `/` e `/en/`, com HTML completo, um H1, canonical proprio, hreflang
+  reciproco e x-default apontando para a raiz. A troca PT/EN preserva a ancora.
+- A FAQ de contratacao remota em portugues menciona Recife e Pernambuco
+  como regioes atendidas online. A versao inglesa, os metadados e o JSON-LD
+  permanecem globais, sem endereco comercial ficticio.
+- Os sete estudos de caso e os quatro servicos alimentam o ItemList e o
+  OfferCatalog na mesma ordem da interface. `scripts/verify-build.mjs` verifica
+  os links, os destinos internos, as imagens, o sitemap e a regra regional.
+- Capas sociais PNG de 1200 x 630 com a marca MH e versao de cache v3.
+  Para regenera-las no Windows, executar `scripts/generate-social-covers.ps1`
+  com a imagem original disponivel. O fallback do script usa o favicon.
+- O Analytics fica inativo sem `VITE_GA4_MEASUREMENT_ID`. Se houver um ID
+  valido no build, o rodape permite optar explicitamente pela medicao
+  naquela pagina. Nenhum script de medicao e carregado antes dessa escolha.
+  Desmarcar interrompe a coleta. A permissao nao persiste entre navegacoes.
+  O teste simula o carregamento sem enviar dados a uma propriedade real.
+- Apos um futuro deploy autorizado, verificar a propriedade do dominio no
+  Search Console, enviar https://marcelodev.online/sitemap.xml e inspecionar
+  as duas URLs. Nao houve alteracao de DNS, envio de sitemap ou publicacao.
+
+## Historico de setembro
+
 Data: 2026-09-26. Projeto: E:/Repositorios/portifolio, dominio marcelodev.online.
 Nenhum commit, push, acesso a VPS ou deploy realizado.
 

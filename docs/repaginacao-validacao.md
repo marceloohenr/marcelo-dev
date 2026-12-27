@@ -1,5 +1,60 @@
 # Repaginacao local: entrega e validacao
 
+## Redesign comercial de 27/12/2026
+
+Projeto `marcelodev.online`. Revisao local sem commit, push ou deploy.
+Os registros anteriores abaixo sao historicos.
+
+### Entrega
+
+- Hero com o Canto e Fibra em notebook e celular, usando capturas reais.
+  O retrato e o selo MH agora ficam em Sobre. Sora e Manrope sao servidas
+  localmente. Fontes em `public/fonts` (Google Fonts, licencas OFL) e icones
+  complementares em `public/tech` (Devicon, licenca MIT).
+- Os sete projetos usam ProjectShowcase e ProjectPreview. O espaco entre
+  cards nao muda na hidratacao. As medidas naturais, o offset calculado no
+  CSS, a altura util e o movimento reduzido controlam a pilha adaptativa.
+- Quatro servicos, quatro grupos de tecnologias e seis etapas de processo.
+  A FAQ aparece antes do contato. Nove links wa.me com seis mensagens
+  distintas por idioma, incluindo uma para cada servico.
+- HTML pre-renderizado e hidratado em PT e EN. Detalhes em seo-idiomas.md.
+  Nenhuma dependencia adicionada ao projeto.
+
+### Verificacao do build local
+
+- Lint, TypeScript, 28 testes em 10 arquivos, build, verificacao do HTML
+  dos dois idiomas e git diff --check aprovados. O aviso de caniuse-lite
+  desatualizado continua presente.
+- JavaScript gzip 71,29 -> 73,01 kB. CSS gzip 9,73 -> 11,69 kB.
+  O crescimento de aproximadamente 20,1% no CSS corresponde a 1,96 kB
+  comprimidos, com novos mockups, timeline, fontes e regras responsivas.
+- Chrome em 320, 375, 390, 430, 768, 1024, 1280, 1440 e 1920 px e em
+  844x390 e 640x360 nos dois idiomas. Sem overflow horizontal. Zoom CSS de
+  200% em 1280x800, sem overflow do documento.
+- Conferidos hover, empilhamento, filtros 7/3/1/3, foco por Tab nos sete
+  links, Escape, menu, Voltar, troca PT/EN com fragmento, links diretos
+  apos hidratacao, rolagem por mouse, toque emulado e movimento reduzido.
+  As duas paginas expoem os sete projetos e quatro servicos sem JavaScript.
+- Links externos de projetos responderam HTTP 200 seguindo redirecionamentos
+  na auditoria. Gabriela Mendes redireciona para nutrigabriela.vercel.app.
+  Destinos e mensagens de WhatsApp conferidos sem envio.
+
+### Lighthouse mobile local 12.8.2
+
+| Chrome headless | Desempenho | Acessibilidade | SEO | LCP | TBT | CLS |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Padrao | 62 | 100 | 100 | 3,33 s | 2204 ms | 0 |
+| Diagnostico sem GPU | 95 | 100 | 100 | 2,80 s | 70 ms | 0 |
+
+A meta de desempenho 90 no perfil padrao e a meta de LCP 2,5 s ainda
+nao foram atingidas. Em uma captura local do Chrome, a finalizacao de uma
+camada grafica aguardou cerca de 1,1 s pela GPU. O ensaio sem GPU e apenas
+diagnostico. Ainda ha oportunidade de oferecer previews menores em telas
+estreitas. Validar em aparelhos fisicos e medir INP e demais sinais de
+campo apos publicacao autorizada. TBT nao e uma medida de INP.
+
+## Historico de setembro
+
 Data: 2026-09-25. Projeto: `marcelodev.online`.
 Nenhum commit, push ou deploy foi realizado.
 

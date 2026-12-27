@@ -1,60 +1,85 @@
-import { ArrowDown, ArrowUpRight, MapPin } from 'lucide-react';
+import { ArrowDown, ArrowDownRight, ArrowUpRight, MessageCircle } from 'lucide-react';
 import { ReactIcon, TypeScriptIcon, NodeJsIcon } from './TechIcons';
-import profilePortrait from '../assets/marcelo-perfil.webp';
-import illustratedLogo from '../assets/mh-avatar-seal.webp';
+import ProjectPreview from './ProjectPreview';
 import { contactInfo } from '../data/contact';
 import { heroProofs } from '../data/hero';
+import { featuredProject as project } from '../data/projects';
 import { siteMetadata } from '../data/site';
 import { buildWhatsappUrl } from '../utils/contact';
 import { useLanguage } from '../i18n/LanguageContext';
 
-export default function Hero() {
-  const { t, language } = useLanguage();
-  const whatsappUrl = buildWhatsappUrl(contactInfo.whatsappNumber, t(siteMetadata.budgetMessage));
+function FeaturedWork() {
+  const { t } = useLanguage();
+  return (
+    <a className="hero-visual hero-enter" href={project.projectUrl} target="_blank" rel="noopener noreferrer"
+      data-spotlight data-tilt>
+      <div className="hero-tech-strip" aria-hidden="true">
+        <ReactIcon size={39} /><TypeScriptIcon size={28} /><NodeJsIcon size={34} />
+      </div>
+      <div className="devices" aria-hidden="true">
+        <div className="laptop">
+          <ProjectPreview project={project} featured />
+          <div className="laptop-base" aria-hidden="true" />
+        </div>
+        {project.mobilePreview && (
+          <div className="phone" aria-hidden="true">
+            <img src={project.mobilePreview} alt="" width={255} height={554} decoding="async" />
+          </div>
+        )}
+      </div>
+      <span className="featured-caption">
+        <span>{t('Em destaque')}</span> {project.title} <span>/</span> {t(project.category)} <ArrowUpRight size={15} />
+        <span className="sr-only">{t('Abre em nova aba')}</span>
+      </span>
+    </a>
+  );
+}
 
+export default function Hero() {
+  const { t } = useLanguage();
   return (
     <section id="inicio" aria-labelledby="hero-title" className="hero section-anchor" tabIndex={-1}>
-      <div className="hero-grid" aria-hidden="true" />
+      <div className="hero-waves" aria-hidden="true">
+        <svg viewBox="0 0 1200 780" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="wave" x2="1" y2="0">
+              <stop stopColor="#2563EB" stopOpacity="0" />
+              <stop offset=".46" stopColor="#2563EB" />
+              <stop offset=".71" stopColor="#38BDF8" />
+              <stop offset="1" stopColor="#8B5CF6" />
+            </linearGradient>
+          </defs>
+          <g fill="none" stroke="url(#wave)" strokeWidth=".85">
+            {Array.from({ length: 38 }, (_, i) => (
+              <path key={i} d={`M0 ${530+i*6} C420 ${900-i*9} 545 ${190+i*11} 790 ${340+i*4} S1090 ${450-i*12} 1230 ${80+i*7}`} />
+            ))}
+          </g>
+        </svg>
+      </div>
       <div className="content-shell">
         <div className="hero-layout">
-          <div className="hero-visual hero-enter" style={{ animationDelay: '30ms' }}>
-            <div className="portrait-frame">
-              <div className="portrait-photo">
-                <img src={profilePortrait} alt={t('Retrato de Marcelo Henrique')} width={640} height={853} loading="eager" decoding="async" />
-              </div>
-            </div>
-            <div className="hero-brand-seal">
-              <img src={illustratedLogo} alt={t('Logo ilustrada MH de Marcelo Henrique')} width={192} height={192} decoding="async" />
-            </div>
-          </div>
           <div className="hero-copy">
-            <p className="eyebrow hero-enter" style={{ animationDelay: '90ms' }}>
-              <span className="availability-dot" /> {t('Disponível para projetos')}
-            </p>
-            <p className="hero-name hero-enter" style={{ animationDelay: '140ms' }}>{siteMetadata.personName} <span> / {t('UI/UX & código')}</span></p>
-            <h1 id="hero-title" className="hero-enter" style={{ animationDelay: '190ms' }}>
-              {language === 'en' ? 'Full Stack' : t('Desenvolvedor')}<br /><span className="hero-title-accent">{language === 'en' ? 'Developer' : 'Full Stack'}<span className="title-dot">.</span></span>
+            <p className="hero-availability hero-enter"><span className="availability-dot" />{t('Disponível para novos projetos')}</p>
+            <p className="hero-name hero-enter">{siteMetadata.personName} <span>/</span> {t(siteMetadata.role)}</p>
+            <h1 id="hero-title" className="hero-enter">
+              {t('Transformo ideias em experiências digitais que')}{' '}
+              <span>{t('geram resultados.')}</span>
             </h1>
-            <p className="hero-description hero-enter" style={{ animationDelay: '240ms' }}>
-              {t('Crio landing pages, sites profissionais e sistemas web sob medida. Design, tecnologia e SEO técnico para dar forma ao seu próximo projeto.')}
-            </p>
-            <div className="hero-actions hero-enter" style={{ animationDelay: '290ms' }}>
-              <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="btn-primary">
-                {t('Conversar sobre meu projeto')} <ArrowUpRight size={18} aria-hidden="true" />
+            <p className="hero-description hero-enter">{t('Desenvolvimento de sites, landing pages, catálogos digitais e sistemas web personalizados. Design estratégico, tecnologia moderna e experiências pensadas para conectar negócios e pessoas.')}</p>
+            <div className="hero-actions hero-enter">
+              <a href={buildWhatsappUrl(contactInfo.whatsappNumber, t(siteMetadata.budgetMessage))} target="_blank" rel="noopener noreferrer" className="btn-primary">
+                <MessageCircle size={18} aria-hidden="true" />{t('Solicitar orçamento')}
               </a>
-              <a href="#projetos" className="btn-text">{t('Ver projetos')} <ArrowDown size={17} aria-hidden="true" /></a>
+              <a href="#projetos" className="btn-secondary">{t('Explorar projetos')} <ArrowDownRight size={18} aria-hidden="true" /></a>
             </div>
-            <p className="hero-location hero-enter" style={{ animationDelay: '340ms' }}>
-              <MapPin size={14} aria-hidden="true" /> {t('Atendimento online')} <span>·</span> {t('Brasil e todo o mundo')}
-            </p>
           </div>
+          <FeaturedWork />
         </div>
-        <div className="hero-bottom hero-enter" style={{ animationDelay: '390ms' }}>
-          <div className="hero-proof-list">{heroProofs.map(({ label, icon: Icon }) => <span key={label}><Icon size={15} aria-hidden="true" />{t(label)}</span>)}</div>
-          <div className="hero-tech-strip" aria-label={t('Tecnologias em destaque')}>
-            <span><ReactIcon size={18} />React</span><span><TypeScriptIcon size={17} />TypeScript</span><span><NodeJsIcon size={18} />Node.js</span>
-          </div>
-          <a href="#sobre" className="explore-link">{t('Conheça meu trabalho')} <ArrowDown size={16} aria-hidden="true" /></a>
+        <div className="hero-bottom hero-enter">
+          {heroProofs.map(({ label, description, icon: Icon }) => (
+            <div className="hero-pillar" key={label}><Icon size={26} aria-hidden="true" /><div><strong>{t(label)}</strong><p>{t(description)}</p></div></div>
+          ))}
+          <a href="#projetos" className="explore-link" aria-label={t('Ir para projetos')}><ArrowDown size={20} /></a>
         </div>
       </div>
     </section>

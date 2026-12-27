@@ -5,10 +5,10 @@ import { useLanguage } from '../i18n/LanguageContext';
 export default function ServiceFaq() {
   const { t } = useLanguage();
   return (
-    <section id="duvidas" className="service-faq section-anchor" aria-labelledby="duvidas-title">
+    <section id="duvidas" className="section-anchor content-shell service-faq" aria-labelledby="duvidas-title" tabIndex={-1}>
       <div className="service-faq-heading">
-        <p className="eyebrow">{t('Antes de começar')}</p>
-        <h3 id="duvidas-title">{t('Seu próximo projeto, sem dúvidas.')}</h3>
+        <p className="eyebrow"><span>06</span> / {t('Antes de começar')}</p>
+        <h2 id="duvidas-title">{t('Seu próximo projeto, sem dúvidas.')}</h2>
         <p>{t('Respostas para quem procura desenvolvimento web sob medida.')}</p>
         <a className="btn-text" href="#contato">{t('Conversar sobre meu projeto')}</a>
       </div>
