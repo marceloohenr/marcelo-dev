@@ -1,12 +1,20 @@
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import About from './About';
 import Projects from './Projects';
 import { projects } from '../data/projects';
 
-afterEach(cleanup);
+afterEach(() => { cleanup(); vi.restoreAllMocks(); });
 
 describe('Projects', () => {
+  it('scrolls the focused link into view instead of trying to fit a tall card', () => {
+    render(<Projects />);
+    const [link] = screen.getAllByRole('link', { name: /Ver projeto/i });
+    const scroll = vi.spyOn(link, 'scrollIntoView');
+    link.focus();
+    expect(scroll).toHaveBeenCalledWith({ block: 'nearest', behavior: 'instant' });
+  });
+
   it('replaces the dated timeline with one visual showcase while keeping the legacy anchor', () => {
     const { container } = render(<><About /><Projects /></>);
 

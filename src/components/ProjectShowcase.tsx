@@ -55,7 +55,7 @@ const ProjectShowcase = ({
           <a data-project={project.id} className="project-access-cta" href={project.projectUrl} target="_blank" rel="noopener noreferrer"
             onFocus={event => {
               if (event.currentTarget.matches(':focus-visible')) {
-                event.currentTarget.closest('article')?.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+                event.currentTarget.scrollIntoView({ block: 'nearest', behavior: 'instant' });
               }
             }}>
             {t('Ver projeto')}<span className="sr-only"> {project.title}. {t('Abre em nova aba')}</span>

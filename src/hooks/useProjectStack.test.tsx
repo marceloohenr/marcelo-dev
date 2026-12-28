@@ -3,7 +3,7 @@ import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-libra
 import Projects from '../components/Projects';
 import { projects } from '../data/projects';
 
-afterEach(() => { cleanup(); vi.restoreAllMocks(); });
+afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 
 describe('adaptive project stack', () => {
   it('responds to reduced motion changes without losing projects or the selected filter', async () => {
@@ -27,16 +27,58 @@ describe('adaptive project stack', () => {
     expect(unsubscribe).toHaveBeenCalledTimes(subscribe.mock.calls.length);
   });
 
-  it('uses the natural card height to disable stacking in short viewports and restores it after resize', async () => {
-    let cardHeight = 1100;
+  it('keeps the stack when the browser bars change the visible height or the phone rotates', async () => {
+    const viewport = Object.assign(new EventTarget(), { height: 734 });
+    vi.stubGlobal('visualViewport', viewport);
+    vi.stubGlobal('innerHeight', 874);
+    const unsubscribe = vi.spyOn(viewport, 'removeEventListener');
+    const { container, unmount } = render(<Projects />);
+    const [first, second] = screen.getAllByRole('article');
+    first.style.scrollMarginTop = '92px';
+    second.style.scrollMarginTop = '98px';
     vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockImplementation(function (this: HTMLElement) {
-      return this.classList.contains('project-showcase') ? cardHeight : 0;
+      return this === second ? 654 : 609;
     });
-    const { container } = render(<Projects />);
-    await waitFor(() => expect(container.querySelector('.project-stack-list')).toHaveClass('project-stack-list-flow'));
-    expect(screen.getAllByRole('link', { name: /Ver projeto/ })).toHaveLength(projects.length);
-    cardHeight = 300;
+    const inset = (card: HTMLElement) => card.style.getPropertyValue('--sticky-top');
+    await waitFor(() => expect(inset(second)).toBe('64px'));
+    expect(inset(first)).toBe('92px');
+
+    viewport.height = 858;
+    viewport.dispatchEvent(new Event('resize'));
+    await waitFor(() => expect(inset(second)).toBe('98px'));
+    viewport.height = 367;
+    fireEvent.scroll(window);
+    await waitFor(() => expect(inset(second)).toBe('-303px'));
+    viewport.height = 858;
+    vi.stubGlobal('innerHeight', 402);
     fireEvent(window, new Event('resize'));
-    await waitFor(() => expect(container.querySelector('.project-stack-list')).toHaveClass('project-stack-list-layered'));
+    await waitFor(() => expect(inset(second)).toBe('-268px'));
+    expect(container.querySelector('.project-stack-list')).toHaveClass('project-stack-list-layered');
+    expect(screen.getAllByRole('link', { name: /Ver projeto/ })).toHaveLength(projects.length);
+    unmount();
+    expect(unsubscribe).toHaveBeenCalledWith('resize', expect.any(Function));
+  });
+
+  it('recedes on scroll in a short viewport and restores depth on the way back', async () => {
+    vi.stubGlobal('innerHeight', 568);
+    vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(640);
+    const { container } = render(<Projects />);
+    const [first, second, ...others] = screen.getAllByRole('article');
+    const rectAt = (y: number) => new DOMRect(0, y, 290, 640);
+    const next = vi.spyOn(second, 'getBoundingClientRect').mockReturnValue(rectAt(620));
+    others.forEach(card => vi.spyOn(card, 'getBoundingClientRect').mockReturnValue(rectAt(1200)));
+    const scale = () => Number(first.style.getPropertyValue('--stack-scale'));
+    await waitFor(() => expect(first.style.getPropertyValue('--sticky-top')).toBe('-88px'));
+    expect(scale()).toBe(1);
+    next.mockReturnValue(rectAt(250));
+    fireEvent.scroll(window);
+    await waitFor(() => expect(scale()).toBeLessThan(1));
+    next.mockReturnValue(rectAt(620));
+    fireEvent.scroll(window);
+    await waitFor(() => expect(scale()).toBe(1));
+
+    fireEvent.click(screen.getByRole('button', { name: 'E-commerce' }));
+    expect(container.querySelector('.project-stack-list')).toHaveClass('project-stack-list-flow');
+    expect(first.style.getPropertyValue('--sticky-top')).toBe('');
   });
 });
