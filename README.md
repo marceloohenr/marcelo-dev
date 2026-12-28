@@ -44,7 +44,8 @@ React continua responsável pelos filtros, menu e animações no navegador.
 
 O [Google G oficial](https://about.google/brand-resource-center/brand-elements/)
 aparece na demonstração de pesquisa e na pergunta sobre o Google em
-`npm run dev`. O build público mantém o texto, sem o símbolo por padrão.
+`npm run dev`. Por padrão, o build público usa o nome Google em texto
+na busca e uma lupa na pergunta, sem exibir o símbolo oficial.
 Somente com autorização de uso comercial, defina `VITE_GOOGLE_G_APPROVED=true`
 no ambiente de build para habilitar o mesmo PNG em PT e EN.
 

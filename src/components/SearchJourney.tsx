@@ -16,7 +16,9 @@ export default function SearchJourney() {
         <figcaption>{t('Exemplo ilustrativo, não é um resultado real.')}</figcaption>
         <div className="search-example">
           <div>
-            <GoogleSearchMark />
+            <GoogleSearchMark>
+              <span className="search-provider" aria-hidden="true">Google</span>
+            </GoogleSearchMark>
             <span><span className="sr-only">{t('Busca no Google')}: </span>{t('criação de site profissional')}</span>
             <Search size={17} aria-hidden="true" />
           </div>

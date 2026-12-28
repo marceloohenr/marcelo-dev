@@ -56,6 +56,8 @@ for (const path of paths) {
   assert.ok(!html.includes('/src/assets/'));
   assert.equal(document.querySelectorAll('.google-search-mark').length, isHome && googleMarkEnabled ? 2 : 0);
   if (isHome) {
+    assert.equal(document.querySelectorAll('.search-example .search-provider').length, googleMarkEnabled ? 0 : 1);
+    assert.equal(document.querySelectorAll('#busca-google summary .faq-search-icon').length, googleMarkEnabled ? 0 : 1);
     assert.equal(document.querySelectorAll('.project-showcase').length, 7);
     assert.ok(document.querySelector('.project-showcase a[href="https://cantoefibra.com/"]'));
     assert.ok(document.querySelector('.project-showcase a[href="https://studio-gaby-mendanha.vercel.app/"]'));

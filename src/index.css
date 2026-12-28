@@ -316,7 +316,8 @@ svg { flex-shrink: 0; }
 .service-faq-list summary::-webkit-details-marker { display: none; }
 .service-faq-list summary > span { display: flex; align-items: center; }
 .service-faq-list summary svg { flex-shrink: 0; color: var(--accent); transition: transform 200ms; }
-.service-faq-list details[open] summary svg { transform: rotate(45deg); }
+.service-faq-list details[open] summary > svg { transform: rotate(45deg); }
+.faq-search-icon { margin-inline-end: .65rem; }
 .service-faq-list summary:hover { color: var(--accent); }
 .service-faq-list details > p { padding: 0 1.8rem 1.3rem 0; color: var(--muted); font-size: 0.82rem; line-height: 1.9; }
 @media (max-width: 767px) { .service-faq { grid-template-columns: 1fr; } }
@@ -352,6 +353,7 @@ svg { flex-shrink: 0; }
 /* The official PNG includes one mark-width of transparent space on each side. */
 .google-search-mark { flex: none; width: 3rem; height: 3rem; object-fit: contain; margin-block: -1rem; margin-inline-start: -1rem; }
 .search-example > div .google-search-mark { margin-inline-end: -.6rem; }
+.search-provider { color: var(--muted); font-weight: 600; border-right: 1px solid var(--line); padding-right: .6rem; }
 .search-example > div > svg { margin-left: auto; }
 .search-example svg { color: var(--quiet); }
 .search-example small { margin-top: 1.2rem; font-size: .75rem; }
