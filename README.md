@@ -43,11 +43,9 @@ sites profissionais e landing pages em português e inglês.
 React continua responsável pelos filtros, menu e animações no navegador.
 
 O [Google G oficial](https://about.google/brand-resource-center/brand-elements/)
-aparece na demonstração de pesquisa e na pergunta sobre o Google em
-`npm run dev`. Por padrão, o build público usa o nome Google em texto
-na busca e uma lupa na pergunta, sem exibir o símbolo oficial.
-Somente com autorização de uso comercial, defina `VITE_GOOGLE_G_APPROVED=true`
-no ambiente de build para habilitar o mesmo PNG em PT e EN.
+aparece na demonstração de pesquisa e na pergunta sobre o Google em PT e EN.
+O Vite usa o mesmo PNG no desenvolvimento e na produção. O build verifica
+o arquivo e as duas posições. A validação técnica não confere autorização de uso.
 
 ## Publicação
 

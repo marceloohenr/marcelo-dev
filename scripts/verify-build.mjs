@@ -3,17 +3,12 @@ import { access, readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { JSDOM } from 'jsdom';
-import { loadEnv } from 'vite';
 
 const dist = fileURLToPath(new URL('../dist/', import.meta.url));
 const root = resolve(dist, '..');
-const googleMarkEnabled = loadEnv('production', root).VITE_GOOGLE_G_APPROVED === 'true';
-const googleMark = resolve(dist, 'assets/google-g.png');
-if (googleMarkEnabled) {
-  assert.deepEqual(await readFile(googleMark), await readFile(resolve(root, 'src/assets/google-g.png')));
-} else {
-  await assert.rejects(access(googleMark), { code: 'ENOENT' });
-}
+const manifest = JSON.parse(await readFile(resolve(dist, '.vite/manifest.json'), 'utf8'));
+const googleMark = manifest['src/assets/google-g.png'].file;
+assert.deepEqual(await readFile(resolve(dist, googleMark)), await readFile(resolve(root, 'src/assets/google-g.png')));
 const languages = ['pt', 'en'];
 const base = 'https://marcelodev.online';
 const sitemap = await readFile(resolve(dist, 'sitemap.xml'), 'utf8');
@@ -54,10 +49,11 @@ for (const path of paths) {
   }
   assert.equal(document.querySelectorAll('meta[property="og:locale:alternate"]').length, languages.length - 1);
   assert.ok(!html.includes('/src/assets/'));
-  assert.equal(document.querySelectorAll('.google-search-mark').length, isHome && googleMarkEnabled ? 2 : 0);
+  assert.equal(document.querySelectorAll('.google-search-mark').length, isHome ? 2 : 0);
   if (isHome) {
-    assert.equal(document.querySelectorAll('.search-example .search-provider').length, googleMarkEnabled ? 0 : 1);
-    assert.equal(document.querySelectorAll('#busca-google summary .faq-search-icon').length, googleMarkEnabled ? 0 : 1);
+    for (const selector of ['.search-example', '#busca-google summary']) {
+      assert.equal(document.querySelector(selector + ' img.google-search-mark')?.getAttribute('src'), '/' + googleMark);
+    }
     assert.equal(document.querySelectorAll('.project-showcase').length, 7);
     assert.ok(document.querySelector('.project-showcase a[href="https://cantoefibra.com/"]'));
     assert.ok(document.querySelector('.project-showcase a[href="https://studio-gaby-mendanha.vercel.app/"]'));

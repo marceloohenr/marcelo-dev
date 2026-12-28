@@ -1,4 +1,4 @@
-import { Plus, Search } from 'lucide-react';
+import { Plus } from 'lucide-react';
 import { serviceFaq, type Question } from '../data/serviceFaq';
 import { useLanguage } from '../i18n/LanguageContext';
 import GoogleSearchMark from './GoogleSearchMark';
@@ -18,11 +18,7 @@ export default function ServiceFaq({ questions = serviceFaq }: { questions?: rea
           <details key={item.id} id={item.id} className="section-anchor">
             <summary>
               <span>
-                {item.id === 'busca-google' && (
-                  <GoogleSearchMark>
-                    <Search className="faq-search-icon" size={17} aria-hidden="true" />
-                  </GoogleSearchMark>
-                )}
+                {item.id === 'busca-google' && <GoogleSearchMark />}
                 {t(item.question)}
               </span>
               <Plus size={18} aria-hidden="true" />

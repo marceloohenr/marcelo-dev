@@ -1,4 +1,4 @@
-import { readFile, writeFile, mkdir, copyFile } from 'node:fs/promises';
+import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createServer } from 'vite';
@@ -10,9 +10,6 @@ const manifest = JSON.parse(await readFile(resolve(dist, '.vite/manifest.json'),
 const server = await createServer({ root, mode: 'production', server: { middlewareMode: true, hmr: false }, appType: 'custom' });
 
 try {
-  if (server.config.env.VITE_GOOGLE_G_APPROVED === 'true') {
-    await copyFile(resolve(root, 'src/assets/google-g.png'), resolve(dist, 'assets/google-g.png'));
-  }
   const { renderPage, routes } = await server.ssrLoadModule('/src/entry-server.tsx');
   for (const { language, page, path } of routes) {
     const { head, body, lang } = await renderPage(language, page);
