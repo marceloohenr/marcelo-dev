@@ -6,28 +6,6 @@ import { useLanguage } from '../i18n/LanguageContext';
 import { useLaptopScene } from '../hooks/useLaptopScene';
 import Laptop, { FeaturedLink } from './Laptop';
 
-function LightTrails() {
-  return (
-    <div className="hero-waves" aria-hidden="true">
-      <svg viewBox="0 0 1440 420" preserveAspectRatio="none">
-        <defs>
-          <linearGradient id="wave">
-            <stop stopColor="#2860ff" />
-            <stop offset=".36" stopColor="#65deff" />
-            <stop offset=".6" stopColor="#858cff" />
-            <stop offset="1" stopColor="#792ffc" />
-          </linearGradient>
-        </defs>
-        <g fill="none" stroke="url(#wave)" strokeWidth=".8">
-          {Array.from({ length: 34 }, (_, i) => (
-            <path key={i} d={`M-20 ${70 + i * 6} Q290 ${340 - i * 5} 710 210 T1460 ${75 + i * 6}`} />
-          ))}
-        </g>
-      </svg>
-    </div>
-  );
-}
-
 export default function Hero() {
   const { t } = useLanguage();
   const stageRef = useLaptopScene();
@@ -50,7 +28,7 @@ export default function Hero() {
         </div>
         <div className="scene-track">
           <div className="scene-pin">
-            <LightTrails />
+            <div className="hero-waves" aria-hidden="true" />
             <div className="scene-camera">
               <Laptop cinematic />
             </div>

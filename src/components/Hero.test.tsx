@@ -23,6 +23,7 @@ describe('Hero', () => {
     vi.stubGlobal('scrollY', 0);
     const { container } = render(<Hero />);
     const track = container.querySelector<HTMLElement>('.scene-track')!;
+    const camera = container.querySelector<HTMLElement>('.scene-camera')!;
     const progress = () => track.style.getPropertyValue('--scene');
     vi.spyOn(track, 'offsetHeight', 'get').mockReturnValue(800);
     fireEvent.resize(window);
@@ -31,7 +32,10 @@ describe('Hero', () => {
     for (const scrollY of [400, 900, 200]) {
       vi.stubGlobal('scrollY', scrollY);
       fireEvent.scroll(window);
-      await waitFor(() => expect(Number(progress())).toBe(Math.min(1, scrollY / 800)));
+      await waitFor(() => {
+        expect(Number(progress())).toBe(Math.min(.5, scrollY / 800));
+        expect(Number(camera.style.getPropertyValue('--browse'))).toBe(scrollY === 900 ? 1 : 0);
+      });
       expect(track.hasAttribute('data-closed')).toBe(scrollY === 200);
     }
     act(() => {
@@ -39,8 +43,60 @@ describe('Hero', () => {
       motion.dispatchEvent(new Event('change'));
     });
     expect(progress()).toBe('');
+    expect(camera.style.getPropertyValue('--browse')).toBe('');
     expect(track).not.toHaveAttribute('data-closed');
     expect(screen.getByRole('link', { name: /Canto e Fibra/ })).toHaveAttribute('href', featuredProject.projectUrl);
+  });
+
+  it('interpolates touch scrolls, reverses and settles without a permanent frame loop', () => {
+    const motion = Object.assign(new EventTarget(), { matches: false });
+    vi.stubGlobal('matchMedia', (query: string) => query.includes('reduced-motion') ? motion : { matches: true });
+    vi.stubGlobal('scrollY', 0);
+    let pending: FrameRequestCallback | undefined;
+    vi.stubGlobal('requestAnimationFrame', (cb: FrameRequestCallback) => {
+      pending = cb;
+      return 1;
+    });
+    vi.stubGlobal('cancelAnimationFrame', () => { pending = undefined; });
+    const tick = (time: number) => {
+      const cb = pending;
+      pending = undefined;
+      cb?.(time);
+    };
+    const { container } = render(<Hero />);
+    const track = container.querySelector<HTMLElement>('.scene-track')!;
+    const progress = () => Number(track.style.getPropertyValue('--scene'));
+    vi.spyOn(track, 'offsetHeight', 'get').mockReturnValue(800);
+    fireEvent.resize(window);
+    tick(16);
+
+    vi.stubGlobal('scrollY', 240);
+    fireEvent.scroll(window);
+    tick(32);
+    const first = progress();
+    expect(first).toBeGreaterThan(0);
+    tick(48);
+    expect(progress()).toBeGreaterThan(first);
+    expect(progress()).toBeLessThan(.3);
+    const peak = progress();
+    vi.stubGlobal('scrollY', 0);
+    fireEvent.scroll(window);
+    tick(64);
+    expect(progress()).toBeLessThan(peak);
+    for (let time = 80; time <= 500; time += 16) tick(time);
+    expect(progress()).toBe(0);
+    expect(pending).toBeUndefined();
+
+    vi.stubGlobal('scrollY', 200);
+    fireEvent.scroll(window);
+    tick(520);
+    expect(pending).toBeDefined();
+    act(() => {
+      motion.matches = true;
+      motion.dispatchEvent(new Event('change'));
+    });
+    expect(pending).toBeUndefined();
+    expect(track.style.getPropertyValue('--scene')).toBe('');
   });
 
   it('keeps the real portrait and illustrated logo below the fold', () => {

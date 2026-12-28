@@ -154,10 +154,10 @@ svg { flex-shrink: 0; }
 .home-hero h1 span { width: fit-content; margin-inline: auto; background-image: linear-gradient(105deg,#69d4ff,#568bff 47%,#b698ff); }
 .home-hero .hero-description { margin: clamp(.55rem,1.5svh,1.2rem) auto 0; text-wrap: balance; line-height: 1.5; max-width: 45rem; }
 .home-hero .hero-actions { margin-top: clamp(1.05rem,2.65svh,2rem); justify-content: center; }
-.hero-waves { position: absolute; pointer-events: none; inset: 0; overflow: hidden; }
-.hero-waves svg {
+.hero-waves {
+  pointer-events: none; background: url('./assets/hero-waves.svg') center / 100% 100% no-repeat;
   width: 100%; position: absolute; bottom: 0; height: min(60%, var(--size) * .47);
-  transform: translateY(calc(-1 * var(--center) + 63%));
+  transform: translate3d(0,calc(-1 * var(--center) + 63%),0);
   opacity: calc(.47 - .25 * var(--opening)); mask-image: linear-gradient(transparent,black 30%,black 65%,transparent);
 }
 .scene-track {
@@ -167,8 +167,6 @@ svg { flex-shrink: 0; }
   --close: calc(1 - var(--opening));
   --lift: clamp(0, calc(1 - var(--scene) / .39), 1);
   --power: clamp(0, calc((var(--scene) - .26) / .16), 1);
-  --browse: clamp(0, calc((var(--scene) - .57) / .41), 1);
-  --pan: calc(var(--browse) * var(--browse) * (3 - 2 * var(--browse)));
   --frame: calc(100svh - var(--nav-height));
   --size: min(106vw, max(12rem, (var(--frame) - 5rem) * 1.55), 78rem);
   --center: calc(var(--size) * .32 + 4rem);
@@ -177,6 +175,8 @@ svg { flex-shrink: 0; }
 .scene-track::after { content: ''; display: block; height: var(--travel,0px); }
 .scene-pin { position: relative; display: grid; justify-items: center; align-items: end; height: calc(var(--size) * .64 + 5rem); overflow: clip; }
 .scene-camera {
+  --browse: 0;
+  --pan: calc(var(--browse) * var(--browse) * (3 - 2 * var(--browse)));
   position: absolute; bottom: 0; left: 50%; aspect-ratio: 1.47; width: var(--size);
   container-type: inline-size;
   transform: translate3d(-50%, calc(50% - var(--center)), 0) scale(calc(.95 - .15 * var(--close) + .05 * var(--pan)));
@@ -761,7 +761,7 @@ svg { flex-shrink: 0; }
   .scene-camera .laptop { perspective: 335cqw; }
   .scene-camera { transform: translate3d(-50%, calc(50% - var(--center)), 0) scale(calc(.96 - .035 * var(--close) + .04 * var(--pan))); }
   .scene-track::after { height: min(var(--travel,0px),130svh); }
-  .hero-waves svg { width: 155%; left: -27.5%; }
+  .hero-waves { width: 155%; left: -27.5%; }
   .detail-hero .hero-layout, .detail-process { grid-template-columns: minmax(0,1fr); gap: 2.5rem; }
   .detail-hero .eyebrow { justify-content: center; }
   .service-example { width: min(100%,34rem); margin-inline: auto; }

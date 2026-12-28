@@ -55,26 +55,35 @@ export function usePointerMotion(ref: RefObject<HTMLDivElement>, enabled: boolea
       schedule();
     };
 
-    window.addEventListener('pointermove', onPointerMove, { passive: true });
-    window.addEventListener('scroll', schedule, { passive: true });
-    window.addEventListener('resize', resetPointer);
-    window.addEventListener('blur', resetPointer);
-    document.documentElement.addEventListener('pointerleave', resetPointer);
-    finePointer.addEventListener('change', resetPointer);
-    schedule();
-
-    return () => {
+    const disconnect = () => {
       cancelAnimationFrame(frame);
+      frame = 0;
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('resize', resetPointer);
       window.removeEventListener('blur', resetPointer);
       document.documentElement.removeEventListener('pointerleave', resetPointer);
-      finePointer.removeEventListener('change', resetPointer);
       clearSpotlight(previous);
+      previous = hovered = null;
       field.style.removeProperty('--pointer-x');
       field.style.removeProperty('--pointer-y');
       field.style.removeProperty('--scroll-drift');
+    };
+    const syncPointer = () => {
+      if (!finePointer.matches) return disconnect();
+      window.addEventListener('pointermove', onPointerMove, { passive: true });
+      window.addEventListener('scroll', schedule, { passive: true });
+      window.addEventListener('resize', resetPointer);
+      window.addEventListener('blur', resetPointer);
+      document.documentElement.addEventListener('pointerleave', resetPointer);
+      resetPointer();
+    };
+    finePointer.addEventListener('change', syncPointer);
+    syncPointer();
+
+    return () => {
+      finePointer.removeEventListener('change', syncPointer);
+      disconnect();
     };
   }, [enabled, ref]);
 }
