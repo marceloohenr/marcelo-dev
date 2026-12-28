@@ -32,7 +32,7 @@ const Projects = () => {
         <div id="experiencia" className="section-anchor" tabIndex={-1}>
           <SectionHeading id="projetos-title" number="01" label={t(siteMetadata.projectsEyebrow)} title={t(siteMetadata.projectsTitle)} description={t(siteMetadata.projectsDescription)} />
         </div>
-        <div className="project-toolbar">
+        <Reveal className="project-toolbar" delay={80}>
           <div className="project-filters" role="group" aria-label={t(siteMetadata.projectsFilterLabel)}>
             {filters.map(filter => (
               <button key={filter} type="button" onClick={() => setActiveFilter(filter)} className={`filter-chip ${activeFilter === filter ? 'filter-chip-active' : ''}`} aria-pressed={activeFilter === filter}>
@@ -41,7 +41,7 @@ const Projects = () => {
             ))}
           </div>
           <p className="project-count" role="status" aria-live="polite">{t('{visible} de {total} projetos').replace('{visible}', String(visibleProjects.length)).replace('{total}', String(projects.length))}</p>
-        </div>
+        </Reveal>
         {visibleProjects.length ? (
           <div ref={listRef} className={`project-stack-list ${enabled ? 'project-stack-list-layered' : 'project-stack-list-flow'} ${visibleProjects.length === 1 ? 'project-stack-list-single' : ''}`}>
             {visibleProjects.map((project, index) => (
@@ -61,7 +61,7 @@ const Projects = () => {
             ))}
           </div>
         ) : <Reveal><p>{t('Nenhum projeto nesta categoria.')}</p></Reveal>}
-        <div className="project-afterword"><p>{t('Quer algo assim para o seu negócio?')}</p><a href={buildWhatsappUrl(contactInfo.whatsappNumber, t('Olá, Marcelo! Vi seus projetos e gostaria de conversar sobre uma solução para meu negócio.'))} target="_blank" rel="noopener noreferrer" className="btn-text">{t('Conversar pelo WhatsApp')} <ArrowUpRight size={17} aria-hidden="true" /></a></div>
+        <Reveal className="project-afterword"><p>{t('Quer algo assim para o seu negócio?')}</p><a href={buildWhatsappUrl(contactInfo.whatsappNumber, t('Olá, Marcelo! Vi seus projetos e gostaria de conversar sobre uma solução para meu negócio.'))} target="_blank" rel="noopener noreferrer" className="btn-text">{t('Conversar pelo WhatsApp')} <ArrowUpRight size={17} aria-hidden="true" /></a></Reveal>
       </div>
     </section>
   );

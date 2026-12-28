@@ -1,6 +1,8 @@
 import Navbar from './components/Navbar';
 import SiteHead from './components/SiteHead';
 import Hero from './components/Hero';
+import ResponsiveShowcase from './components/ResponsiveShowcase';
+import SearchJourney from './components/SearchJourney';
 import Projects from './components/Projects';
 import ServicePage from './components/ServicePage';
 import Services from './components/Services';
@@ -31,6 +33,8 @@ function App() {
         {page === 'home' ? (
           <>
             <Hero />
+            <ResponsiveShowcase />
+            <SearchJourney />
             <Projects />
             <Services />
             <TechnologyStack />

@@ -1,6 +1,6 @@
 import { contactInfo } from './contact';
 import { getServiceDetail, hasDetail, pagePath, type PageId } from './pages';
-import { projects, featuredProject } from './projects';
+import { projects, heroProject } from './projects';
 import { services } from './services';
 import { siteMetadata } from './site';
 import { translate, type Language } from '../i18n/language';
@@ -39,7 +39,7 @@ export function getSeo(language: Language, page: PageId = 'home') {
   const description = detail ? t(detail.description) : copy.description;
   const shareTitle = detail ? title : copy.shareTitle;
   const shareDescription = detail ? description : copy.shareDescription;
-  const preview = servicePage?.first ?? featuredProject;
+  const preview = servicePage?.first ?? heroProject;
   const image = absolute(language === 'pt' ? '/og-cover.png?v=3' : `/og-cover-${language}.png?v=3`);
   const imageAlt = `${siteMetadata.personName} - ${role}`;
   const lang = locales[language].htmlLang;

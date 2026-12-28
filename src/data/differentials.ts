@@ -29,7 +29,7 @@ export const differentials: Differential[] = [
   },
   {
     id: 'desktop-e-mobile-bem-resolvidos',
-    title: 'Do celular ao computador',
+    title: 'Leitura confortável',
     description: 'Ajusto textos, imagens e botões para facilitar a leitura e o uso em cada tela.',
     icon: MonitorSmartphone,
   },

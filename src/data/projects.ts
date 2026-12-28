@@ -5,6 +5,7 @@ export type ProjectCategory = (typeof projectCategoryOrder)[number];
 export interface ProjectRecord {
   previewSize: [number, number];
   mobilePreview?: string;
+  scrollPreview?: { previewImage: string; previewSize: [number, number] };
   role: string;
   id: string;
   title: string;
@@ -29,6 +30,7 @@ const projectRecords: ProjectRecord[] = [
     previewAlt: 'Página da Canto e Fibra com a vitrine de produtos para aves e pets.',
     previewImage: '/projects/canto-e-fibra-preview.webp',
     previewSize: [1280, 720],
+    scrollPreview: { previewImage: '/projects/canto-e-fibra-scroll.webp', previewSize: [1440, 2430] },
     role: 'Design e desenvolvimento da loja e do portal',
     mobilePreview: '/projects/canto-e-fibra-mobile.jpg',
     projectUrl: 'https://cantoefibra.com/',
@@ -147,3 +149,4 @@ export const getAvailableProjectCategories = (items: ProjectRecord[]) =>
   );
 
 export const featuredProject = projects.find(project => project.id === 'canto-e-fibra') ?? projects[0];
+export const heroProject = { ...featuredProject, ...featuredProject.scrollPreview };

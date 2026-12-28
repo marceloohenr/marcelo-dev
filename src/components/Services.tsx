@@ -1,6 +1,5 @@
 import { ArrowUpRight } from 'lucide-react';
 import { hasDetail, pagePath } from '../data/pages';
-import SearchJourney from './SearchJourney';
 import Reveal from './Reveal';
 import SectionHeading from './SectionHeading';
 import { services } from '../data/services';
@@ -37,7 +36,6 @@ export default function Services() {
             );
           })}
         </div>
-        <SearchJourney />
       </div>
     </section>
   );

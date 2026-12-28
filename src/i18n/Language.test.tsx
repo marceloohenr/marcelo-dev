@@ -30,7 +30,10 @@ describe('Multilingual pages', () => {
 
   it('translates all sections, accessible labels, filters and contact messages', () => {
     const { container } = render(<LanguageContext.Provider value="en"><App /></LanguageContext.Provider>);
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Websites and landing pages that make it easy to get in touch.');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Websites and landing pages that connect you with customers.');
+    expect(screen.getByRole('heading', { name: 'From phones to desktops.' })).toBeInTheDocument();
+    expect([...container.querySelectorAll('main > section')].slice(0, 4).map(section => section.id))
+      .toEqual(['inicio', 'responsividade', 'visibilidade', 'projetos']);
     expect(screen.getByRole('heading', { name: "I'm Marcelo Henrique." })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Technology that serves the idea.' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'What do you need to build?' })).toBeInTheDocument();
