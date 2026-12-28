@@ -15,7 +15,7 @@ export default function ProjectPreview({ project, featured = false }: { project:
       <div className="project-preview">
         <img
           src={project.previewImage}
-          alt={t('Tela inicial do projeto {project}, desenvolvido com {technologies}').replace('{project}', project.title).replace('{technologies}', project.technologies.join(', '))}
+          alt={t(project.previewAlt)}
           style={{ objectPosition: project.imageObjectPosition ?? 'center top' }}
           draggable={false}
           loading={featured ? 'eager' : 'lazy'}

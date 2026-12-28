@@ -52,7 +52,7 @@ const ProjectShowcase = ({
             {project.technologies.map(tech => <li key={tech} className="chip-base">{tech}</li>)}
           </ul>
           <p className="project-role"><span>{t('Minha atuação')}</span> {t(project.role)}</p>
-          <a className="project-access-cta" href={project.projectUrl} target="_blank" rel="noopener noreferrer"
+          <a data-project={project.id} className="project-access-cta" href={project.projectUrl} target="_blank" rel="noopener noreferrer"
             onFocus={event => {
               if (event.currentTarget.matches(':focus-visible')) {
                 event.currentTarget.closest('article')?.scrollIntoView({ block: 'nearest', behavior: 'instant' });

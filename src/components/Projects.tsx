@@ -61,7 +61,7 @@ const Projects = () => {
             ))}
           </div>
         ) : <Reveal><p>{t('Nenhum projeto nesta categoria.')}</p></Reveal>}
-        <div className="project-afterword"><p>{t('Seu negócio pode ser o próximo a ganhar uma nova experiência.')}</p><a href={buildWhatsappUrl(contactInfo.whatsappNumber, t('Olá, Marcelo! Vi seus projetos e gostaria de conversar sobre uma solução para meu negócio.'))} target="_blank" rel="noopener noreferrer" className="btn-text">{t('Vamos tirar sua ideia do papel')} <ArrowUpRight size={17} aria-hidden="true" /></a></div>
+        <div className="project-afterword"><p>{t('Quer algo assim para o seu negócio?')}</p><a href={buildWhatsappUrl(contactInfo.whatsappNumber, t('Olá, Marcelo! Vi seus projetos e gostaria de conversar sobre uma solução para meu negócio.'))} target="_blank" rel="noopener noreferrer" className="btn-text">{t('Conversar pelo WhatsApp')} <ArrowUpRight size={17} aria-hidden="true" /></a></div>
       </div>
     </section>
   );

@@ -20,9 +20,9 @@ export default function About() {
         <Reveal className="about-copy" delay={80}>
           <p className="eyebrow"><span>04</span> / {t('Quem está por trás')}</p>
           <h2 id="sobre-title">{t('Sou Marcelo Henrique.')}</h2>
-          <p>{t('Desenvolvedor web freelancer com atuação em desenvolvimento Full Stack, interfaces digitais e soluções personalizadas.')}</p>
-          <p>{t('Meu trabalho combina tecnologia, design e experiência do usuário para desenvolver soluções digitais que atendam às necessidades de cada negócio.')}</p>
-          <p>{t('Atuo desde a concepção visual até a implementação técnica, buscando entregar projetos responsivos, organizados, rápidos e preparados para crescer.')}</p>
+          <p>{t('Sou desenvolvedor web freelancer. Trabalho diretamente com empresas e profissionais, da primeira conversa à publicação do site.')}</p>
+          <p>{t('Antes de desenhar uma tela, procuro entender quem é seu cliente e o que ele precisa fazer: conhecer um serviço, escolher um produto ou marcar uma consulta.')}</p>
+          <p>{t('Como desenvolvedor Full Stack, cuido tanto das telas que as pessoas usam quanto das funções que fazem tudo funcionar por trás delas.')}</p>
           <div className="about-facts">
             <span><strong>{projects.length}</strong>{t('projetos publicados')}</span>
             <span><strong>{getAvailableProjectCategories(projects).length}</strong>{t('categorias de projetos')}</span>

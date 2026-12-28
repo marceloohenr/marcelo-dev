@@ -1,8 +1,9 @@
 import type { LucideIcon } from 'lucide-react';
 import { PanelsTopLeft, Building2, ShoppingBag, PanelLeft } from 'lucide-react';
 
-interface Service {
-  id: string;
+export interface Service {
+  id: 'sites-profissionais' | 'landing-pages' | 'catalogos-online' | 'sistemas-web';
+  cta: string;
   title: string;
   description: string;
   deliverables: string[];
@@ -12,24 +13,27 @@ interface Service {
 
 export const services: Service[] = [
   {
-    id: 'landing-pages',
-    title: 'Landing pages',
-    description: 'Apresente sua oferta em uma página que orienta o visitante até o contato ou agendamento.',
-    deliverables: ['Página de campanha', 'Chamadas para ação', 'Contato via WhatsApp'],
-    icon: PanelsTopLeft,
-    inquiry: 'Olá, Marcelo! Gostaria de um orçamento para uma landing page. Podemos conversar sobre minha campanha?',
-  },
-  {
     id: 'sites-profissionais',
-    title: 'Sites institucionais',
+    title: 'Sites profissionais',
+    cta: 'Quero criar meu site',
     description: 'Mostre o que sua empresa faz, apresente seus serviços e facilite o contato com novos clientes.',
-    deliverables: ['Presença digital', 'Portfólios profissionais', 'SEO técnico'],
+    deliverables: ['Serviços e localização', 'Portfólios profissionais', 'Páginas para o Google encontrar'],
     icon: Building2,
     inquiry: 'Olá, Marcelo! Quero criar um site institucional para minha empresa. Podemos conversar sobre o orçamento?',
   },
   {
+    id: 'landing-pages',
+    title: 'Landing pages',
+    cta: 'Preciso de uma landing page',
+    description: 'Apresente sua oferta em uma página que orienta o visitante até o contato ou agendamento.',
+    deliverables: ['Página de campanha', 'Botões de contato', 'Contato via WhatsApp'],
+    icon: PanelsTopLeft,
+    inquiry: 'Olá, Marcelo! Gostaria de um orçamento para uma landing page. Podemos conversar sobre minha campanha?',
+  },
+  {
     id: 'catalogos-online',
     title: 'Catálogos digitais',
+    cta: 'Quero apresentar meus produtos',
     description: 'Organize produtos em uma vitrine fácil de explorar e receba pedidos pelo WhatsApp.',
     deliverables: ['Vitrines digitais', 'Catálogos por categoria', 'Busca e filtros'],
     icon: ShoppingBag,
@@ -38,8 +42,9 @@ export const services: Service[] = [
   {
     id: 'sistemas-web',
     title: 'Sistemas web personalizados',
-    description: 'Simplifique o dia a dia da equipe com aplicações, painéis e integrações sob medida.',
-    deliverables: ['Áreas internas', 'Dashboards', 'Fluxos sob medida'],
+    cta: 'Quero desenvolver um sistema',
+    description: 'Organize o trabalho da equipe com telas para consultar dados, acompanhar pedidos ou conectar ferramentas.',
+    deliverables: ['Áreas internas', 'Painéis de controle', 'Fluxos sob medida'],
     icon: PanelLeft,
     inquiry: 'Olá, Marcelo! Preciso de um sistema web personalizado. Podemos conversar sobre os requisitos e o orçamento?',
   },

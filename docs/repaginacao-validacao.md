@@ -1,5 +1,61 @@
 # Repaginacao local: entrega e validacao
 
+## Refinamento estratégico de 27/12/2026
+
+Base de comparação: commit 8abf833. A versão pública não foi alterada.
+Os registros das versões anteriores permanecem abaixo para comparação.
+
+| Antes | Agora |
+| --- | --- |
+| Título genérico | Oferta de sites e landing pages ao lado do Canto e Fibra |
+| Um botão genérico por serviço | Mensagens por serviço, rótulos específicos e dois links de aprofundamento |
+| Nota de SEO técnico | Exemplo identificado da busca até o WhatsApp |
+| VPS entre ferramentas | Opção de hospedagem para projetos próprios, manutenção e suporte separados |
+| 6 perguntas | 9 respostas comerciais na página inicial e 3 por serviço |
+| 2 documentos HTML | 6 documentos e sitemap gerados pelo registro de rotas |
+
+Mantidos os sete projetos, filtros 7/3/1/3, alternância, recortes, vidro,
+empilhamento adaptativo, hover e alternativa com movimento reduzido. Em
+telas pequenas o título aparece imediatamente, sem esperar a animação, e
+o mockup usa inclinação 2D. A pré-renderização dispensa reconstruir o head
+em produção. O JavaScript comprimido passou de 73,01 para 77,89 kB e o CSS
+de 11,69 para 12,86 kB. A adição de tipos de Node é exclusiva de desenvolvimento.
+
+### Ícone de pesquisa
+
+O [Google G oficial](https://about.google/brand-resource-center/brand-elements/)
+aparece na prévia local apenas na simulação de busca e na pergunta sobre
+visibilidade no Google. O PNG original inclui espaço transparente: uma caixa de
+48 px exibe a marca com cerca de 16 px, sem corte, filtro ou mudança de proporção.
+Conferidos PT e EN em 320, 390, 768 e 1440 px no Chrome, incluindo abertura
+da pergunta por teclado. O relatório Lighthouse abaixo é anterior a esse ajuste.
+
+Ambos os builds foram validados nas seis rotas. Por padrão a pasta de publicação
+não contém o PNG nem o exibe. O teste local com a opção de publicação habilitada
+verificou duas ocorrências por página inicial, nenhuma nas páginas de serviços
+e cópia byte a byte do original. O teste não constitui autorização de uso.
+
+### Verificações locais
+
+- ESLint, TypeScript do app e do Vite, Vitest (34 testes em 11 arquivos),
+  build, validações de HTML e links internos e git diff --check. O build
+  ainda avisa sobre a base caniuse-lite desatualizada.
+- Chrome com larguras 320, 375, 390, 430, 768, 1024, 1280, 1440 e 1920 px,
+  horizontal 844x390 e 640x360, zoom CSS de 200% em 1280x800.
+- Teclado nos sete projetos, menu por toque, Escape, foco, filtros, rolagem,
+  profundidade, hover, mudança de preferência de movimento, idioma e Voltar.
+  HTML e links de orçamento disponíveis sem JavaScript. Toque emulado,
+  sem aparelho físico. URLs inexistentes respondem 404 na prévia local.
+- Lighthouse móvel local da home PT: desempenho 68, acessibilidade 100, SEO 100,
+  LCP 3,3 s, TBT 1190 ms e CLS 0. A referência anterior foi 62, 100, 100,
+  3,33 s, 2204 ms e 0. Há variação entre execuções: não equivale a dados de
+  usuários reais. A meta de desempenho 90 e LCP até 2,5 s segue pendente.
+  Desativar a GPU em diagnóstico intermediário mudou a nota para 95, mas
+  não é o perfil de referência. Conferir em hardware real após publicação.
+
+Não houve envio de mensagem, integração com contas, alteração de DNS ou VPS.
+Consultar [SEO e idiomas](seo-idiomas.md) antes de ativar a medição.
+
 ## Redesign comercial de 27/12/2026
 
 Projeto `marcelodev.online`. Revisao local sem commit, push ou deploy.

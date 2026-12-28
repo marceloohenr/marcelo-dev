@@ -11,7 +11,7 @@ import { useLanguage } from '../i18n/LanguageContext';
 function FeaturedWork() {
   const { t } = useLanguage();
   return (
-    <a className="hero-visual hero-enter" href={project.projectUrl} target="_blank" rel="noopener noreferrer"
+    <a data-project={project.id} className="hero-visual hero-enter" href={project.projectUrl} target="_blank" rel="noopener noreferrer"
       data-spotlight data-tilt>
       <div className="hero-tech-strip" aria-hidden="true">
         <ReactIcon size={39} /><TypeScriptIcon size={28} /><NodeJsIcon size={34} />
@@ -62,12 +62,12 @@ export default function Hero() {
             <p className="hero-availability hero-enter"><span className="availability-dot" />{t('Disponível para novos projetos')}</p>
             <p className="hero-name hero-enter">{siteMetadata.personName} <span>/</span> {t(siteMetadata.role)}</p>
             <h1 id="hero-title" className="hero-enter">
-              {t('Transformo ideias em experiências digitais que')}{' '}
-              <span>{t('geram resultados.')}</span>
+              {t('Sites e landing pages que facilitam')}{' '}
+              <span>{t('o contato com seus clientes.')}</span>
             </h1>
-            <p className="hero-description hero-enter">{t('Desenvolvimento de sites, landing pages, catálogos digitais e sistemas web personalizados. Design estratégico, tecnologia moderna e experiências pensadas para conectar negócios e pessoas.')}</p>
+            <p className="hero-description hero-enter">{t('Desenvolvo sites profissionais, landing pages, catálogos digitais e sistemas personalizados para empresas e profissionais que querem apresentar melhor seu negócio e conquistar novas oportunidades.')}</p>
             <div className="hero-actions hero-enter">
-              <a href={buildWhatsappUrl(contactInfo.whatsappNumber, t(siteMetadata.budgetMessage))} target="_blank" rel="noopener noreferrer" className="btn-primary">
+              <a data-quote href={buildWhatsappUrl(contactInfo.whatsappNumber, t(siteMetadata.budgetMessage))} target="_blank" rel="noopener noreferrer" className="btn-primary">
                 <MessageCircle size={18} aria-hidden="true" />{t('Solicitar orçamento')}
               </a>
               <a href="#projetos" className="btn-secondary">{t('Explorar projetos')} <ArrowDownRight size={18} aria-hidden="true" /></a>

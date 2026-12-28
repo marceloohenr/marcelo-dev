@@ -34,11 +34,19 @@ preserva os parâmetros e a seção atual. Não há redirecionamento por localiz
 Textos em português ficam nos componentes/dados; as traduções ficam em
 `src/i18n/messages.ts`. Novos textos precisam de uma tradução correspondente.
 Títulos, descrições, canonical, hreflang e dados estruturados são centralizados
-em `src/data/seo.ts`. O sitemap fica em `public/sitemap.xml`.
+em `src/data/seo.ts`. O registro de páginas em `src/data/pages.ts` é a fonte
+do sitemap servido pelo Vite e gerado em `dist/sitemap.xml`.
 
 O build executa `scripts/prerender.mjs` e `scripts/verify-build.mjs`, gerando
-`dist/index.html` e `dist/en/index.html` com conteúdo legível sem JavaScript.
+seis documentos HTML com conteúdo legível sem JavaScript: a página inicial,
+sites profissionais e landing pages em português e inglês.
 React continua responsável pelos filtros, menu e animações no navegador.
+
+O [Google G oficial](https://about.google/brand-resource-center/brand-elements/)
+aparece na demonstração de pesquisa e na pergunta sobre o Google em
+`npm run dev`. O build público mantém o texto, sem o símbolo por padrão.
+Somente com autorização de uso comercial, defina `VITE_GOOGLE_G_APPROVED=true`
+no ambiente de build para habilitar o mesmo PNG em PT e EN.
 
 ## Publicação
 
@@ -52,5 +60,6 @@ Configuração de build:
 - output directory: `dist`
 
 Os redirecionamentos em `vercel.json` são dos domínios legados e devem ser
-preservados. Depois do deploy, conferir `/` e `/en/` e enviar o sitemap no
-Search Console. SEO técnico não garante indexação ou posição nas buscas.
+preservados. Antes de publicar, verificar a resolução de diretórios e o
+retorno de 404 para caminhos inexistentes. Conferir o roteiro de publicação,
+Search Console e privacidade em [SEO e idiomas](docs/seo-idiomas.md).

@@ -2,16 +2,22 @@
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import App from './App.tsx';
 import './index.css';
-import { LanguageContext } from './i18n/LanguageContext';
-import { getLanguage } from './i18n/language';
+import { LanguageContext, PageContext } from './i18n/LanguageContext';
+import { resolveRoute } from './data/pages';
 
-const language = getLanguage(window.location.pathname);
+const route = resolveRoute(window.location.pathname);
 const root = document.getElementById('root')!;
-const app = (
-  <StrictMode>
-    <LanguageContext.Provider value={language}><App /></LanguageContext.Provider>
-  </StrictMode>
-);
-
-if (root.hasChildNodes()) hydrateRoot(root, app);
-else createRoot(root).render(app);
+if (route) {
+  const app = (
+    <StrictMode>
+      <LanguageContext.Provider value={route.language}>
+        <PageContext.Provider value={route.page}><App /></PageContext.Provider>
+      </LanguageContext.Provider>
+    </StrictMode>
+  );
+  if (root.hasChildNodes()) hydrateRoot(root, app);
+  else createRoot(root).render(app);
+} else {
+  document.title = '404 | Marcelo Henrique';
+  createRoot(root).render(<main className="content-shell section-shell"><h1>404</h1><a href="/">Marcelo Henrique</a></main>);
+}

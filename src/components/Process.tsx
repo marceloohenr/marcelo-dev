@@ -1,6 +1,7 @@
 import { processSteps } from '../data/profile';
 import SectionHeading from './SectionHeading';
 import Reveal from './Reveal';
+import HostingNote from './HostingNote';
 import Differentials from './Differentials';
 import { useLanguage } from '../i18n/LanguageContext';
 
@@ -25,6 +26,7 @@ export default function Process() {
             </li>
           ))}
         </ol>
+        <HostingNote />
         <Differentials />
       </div>
     </section>

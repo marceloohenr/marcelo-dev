@@ -11,6 +11,7 @@ export interface ProjectRecord {
   category: ProjectCategory;
   description: string;
   previewImage: string;
+  previewAlt: string;
   projectUrl: string;
   segment: string;
   focus: string;
@@ -25,6 +26,7 @@ const projectRecords: ProjectRecord[] = [
     title: 'Canto e Fibra',
     category: 'E-commerce',
     description: 'Loja online de alimentos e acessórios para aves e pets, com catálogo por espécie e Portal do Criador.',
+    previewAlt: 'Página da Canto e Fibra com a vitrine de produtos para aves e pets.',
     previewImage: '/projects/canto-e-fibra-preview.webp',
     previewSize: [1280, 720],
     role: 'Design e desenvolvimento da loja e do portal',
@@ -40,6 +42,7 @@ const projectRecords: ProjectRecord[] = [
     title: 'Gaby Mendanha Studio',
     category: 'Portfólio',
     description: 'Site profissional de um estúdio de estética, com apresentação dos procedimentos, localização e agendamento pelo WhatsApp.',
+    previewAlt: 'Página do Gaby Mendanha Studio com retrato, procedimentos e botão de agendamento.',
     previewImage: '/projects/gaby-mendanha-preview.webp',
     previewSize: [1280, 720],
     role: 'Design e desenvolvimento do site',
@@ -54,13 +57,14 @@ const projectRecords: ProjectRecord[] = [
     title: 'Ronaldo Leão',
     category: 'Portfólio',
     description:
-      'Landing page profissional criada para apresentar atendimento nutricional, especialidades e caminho direto para agendamento.',
+      'Landing page com as especialidades de Ronaldo Leão e acesso direto ao agendamento de consultas.',
+    previewAlt: 'Apresentação de Ronaldo Leão e convite para agendar uma consulta nutricional.',
     previewImage: '/projects/ronaldo-leao-preview.webp',
     previewSize: [1280, 633],
     role: 'Design e desenvolvimento da landing page',
     projectUrl: 'https://ronaldoleaonutri.online/',
     segment: 'Nutrição',
-    focus: 'Transmitir autoridade profissional e facilitar novos agendamentos',
+    focus: 'Ajudar o paciente a escolher o atendimento e marcar uma consulta',
     technologies: ['React', 'TypeScript', 'SEO'],
     date: '2026-07-22',
     imageObjectPosition: 'center top',
@@ -71,6 +75,7 @@ const projectRecords: ProjectRecord[] = [
     category: 'Catálogos',
     description:
       'Catálogo online criado para organizar os modelos, destacar sabores e facilitar o pedido direto pelo WhatsApp.',
+    previewAlt: 'Catálogo da Monopólio Pods com modelos e filtros de produtos.',
     previewImage: '/projects/monopolio-preview.webp',
     previewSize: [1088, 680],
     role: 'Design e desenvolvimento do catálogo',
@@ -87,6 +92,7 @@ const projectRecords: ProjectRecord[] = [
     category: 'Catálogos',
     description:
       'Catálogo com navegação simples para apresentar produtos, separar categorias e agilizar o contato comercial.',
+    previewAlt: 'Vitrine da Cosme Rações com busca e categorias de produtos para pets.',
     previewImage: '/projects/cosme-preview.webp',
     previewSize: [1280, 800],
     role: 'Design e desenvolvimento do catálogo',
@@ -102,7 +108,8 @@ const projectRecords: ProjectRecord[] = [
     title: 'Nuvle',
     category: 'Catálogos',
     description:
-      'Vitrine digital pensada para valorizar as peças, reforçar identidade visual e deixar a navegação mais fluida.',
+      'Vitrine de moda que apresenta a coleção da Nuvle e destaca cada peça com a identidade da marca.',
+    previewAlt: 'Vitrine de roupas da Nuvle com destaques da coleção.',
     previewImage: '/projects/nuvle-preview.webp',
     previewSize: [1280, 800],
     role: 'Design e desenvolvimento da vitrine',
@@ -118,13 +125,14 @@ const projectRecords: ProjectRecord[] = [
     title: 'Gabriela Mendes',
     category: 'Portfólio',
     description:
-      'Portfólio profissional desenvolvido para apresentar o trabalho com mais clareza e transmitir confiança já no primeiro acesso.',
+      'Portfólio de nutrição infantil que apresenta o trabalho de Gabriela Mendes às famílias.',
+    previewAlt: 'Página de Gabriela Mendes sobre atendimento em nutrição infantil.',
     previewImage: '/projects/gabriela-preview.webp',
     previewSize: [1280, 800],
     role: 'Design e desenvolvimento do portfólio',
     projectUrl: 'https://portifoliogabriela.vercel.app',
     segment: 'Nutrição infantil',
-    focus: 'Fortalecer a presença profissional e incentivar novos agendamentos',
+    focus: 'Ajudar as famílias a conhecer o atendimento antes de agendar',
     technologies: ['React', 'TypeScript', 'SEO'],
     date: '2025-11-08',
     imageObjectPosition: 'left top',

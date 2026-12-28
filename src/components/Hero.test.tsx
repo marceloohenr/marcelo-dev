@@ -28,7 +28,7 @@ describe('Hero', () => {
     expect(container.querySelector('.project-preview img')).toHaveAttribute('loading', 'eager');
     expect(container.querySelector('.phone img')).toHaveAttribute('src', featuredProject.mobilePreview);
     expect(screen.getByRole('link', { name: /Canto e Fibra/ })).toHaveAttribute('href', featuredProject.projectUrl);
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Transformo ideias em experiências digitais que geram resultados.');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Sites e landing pages que facilitam o contato com seus clientes.');
     expect(screen.getByRole('link', { name: /Solicitar orçamento/ })).toHaveAttribute('href', buildWhatsappUrl(contactInfo.whatsappNumber, siteMetadata.budgetMessage));
     expect(screen.getByRole('link', { name: /Explorar projetos/ })).toHaveAttribute('href', '#projetos');
   });

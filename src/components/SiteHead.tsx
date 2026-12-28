@@ -3,9 +3,9 @@ import { getSeo } from '../data/seo';
 import { useLanguage } from '../i18n/LanguageContext';
 
 export default function SiteHead() {
-  const { language } = useLanguage();
+  const { language, page } = useLanguage();
   useEffect(() => {
-    const seo = getSeo(language);
+    const seo = getSeo(language, page);
     document.documentElement.lang = seo.lang;
     document.title = seo.title;
     const upsert = (selector: string, tag: string, attributes: Record<string, string>) => {
@@ -25,6 +25,6 @@ export default function SiteHead() {
       upsert(`meta[${item.name ? 'name' : 'property'}="${item.name ?? item.property}"]${localeSelector}`, 'meta', attributes);
     });
     upsert('#site-schema', 'script', { id: 'site-schema', type: 'application/ld+json' }).textContent = JSON.stringify(seo.structuredData);
-  }, [language]);
+  }, [language, page]);
   return null;
 }

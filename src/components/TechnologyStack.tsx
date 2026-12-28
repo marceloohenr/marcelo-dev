@@ -13,7 +13,7 @@ export default function TechnologyStack() {
           {technologyGroups.map((group, index) => (
             <Reveal key={group.id} delay={index * 55}>
               <article className={`technology-card tech-${group.id}`} data-spotlight>
-                <h3>{t(group.title)}</h3>
+                <div><h3>{t(group.title)}</h3><p>{t(group.description)}</p></div>
                 <ul>{group.items.map(({ name, icon: Icon }) => (
                   <li key={name}>
                     <span aria-hidden="true">{typeof Icon === 'string'

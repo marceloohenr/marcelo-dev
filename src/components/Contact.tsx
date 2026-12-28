@@ -14,9 +14,9 @@ export default function Contact() {
         <div className="contact-layout">
           <Reveal>
             <h2 id="contato-title">{t('Seu negócio merece uma presença digital profissional.')}</h2>
-            <p className="contact-copy">{t('Vamos transformar sua ideia em uma solução digital moderna, estratégica e preparada para conectar sua empresa aos seus clientes.')}</p>
+            <p className="contact-copy">{t('Conte o que sua empresa faz e o que você quer melhorar. Eu ajudo a escolher o formato do projeto e preparo uma proposta com prazo e valor.')}</p>
             <div className="contact-actions">
-              <a href={buildWhatsappUrl(contactInfo.whatsappNumber, t(siteMetadata.budgetMessage))} target="_blank" rel="noopener noreferrer" className="btn-primary">{t('Solicitar orçamento')} <ArrowUpRight size={19} aria-hidden="true" /></a>
+              <a data-quote href={buildWhatsappUrl(contactInfo.whatsappNumber, t(siteMetadata.budgetMessage))} target="_blank" rel="noopener noreferrer" className="btn-primary">{t('Solicitar orçamento')} <ArrowUpRight size={19} aria-hidden="true" /></a>
               <a href={`mailto:${contactInfo.email}`} className="btn-text"><Mail size={17} aria-hidden="true" />{t('Enviar e-mail')}</a>
             </div>
             <p className="contact-location">{t(siteMetadata.finalAvailabilityLabel)}</p>

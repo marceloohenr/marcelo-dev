@@ -13,13 +13,13 @@ export const siteMetadata = {
   budgetMessage: 'Olá, Marcelo! Conheci seu portfólio e gostaria de solicitar um orçamento para um projeto web.',
   projectsEyebrow: 'Projetos em destaque',
   projectsTitle: 'Projetos que transformam ideias em produtos.',
-  projectsDescription: 'Uma seleção de experiências digitais que desenvolvi, do conceito à entrega. Design, tecnologia e propósito em cada projeto.',
+  projectsDescription: 'Veja como ajudei profissionais a apresentar seus serviços e lojas a organizar seus produtos.',
   projectsFilterLabel: 'Filtrar projetos por categoria',
   differentialsEyebrow: 'Meu foco no projeto',
-  differentialsTitle: 'Desenvolvimento moderno com visual premium, performance e clareza.',
-  differentialsDescription: 'Cada entrega prioriza experiência do usuário, acessibilidade, velocidade, organização visual e uma base técnica preparada para busca orgânica.',
+  differentialsTitle: 'O que faz diferença no seu site.',
+  differentialsDescription: 'Cuido tanto de quem vai usar o site quanto de quem precisa acompanhar o projeto.',
   finalAvailabilityLabel: 'Atendimento online para clientes no Brasil e no mundo',
-  footerDescription: 'Criação de landing pages, sites profissionais, catálogos online e sistemas web sob medida. Desenvolvimento full stack e UI/UX para clientes no Brasil e no mundo.',
+  footerDescription: 'Desenvolvedor web freelancer. Crio sites, landing pages, catálogos digitais e sistemas para clientes no Brasil e no mundo.',
   footerCopyright: 'Marcelo Henrique © 2026. Todos os direitos reservados.',
 } as const;
 

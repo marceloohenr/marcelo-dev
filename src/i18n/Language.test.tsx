@@ -10,7 +10,8 @@ import { getSeo, renderSeoHead } from '../data/seo';
 import { englishMessages } from './messages';
 import { projects } from '../data/projects';
 import { services } from '../data/services';
-import { processSteps } from '../data/profile';
+import { servicePages } from '../data/pages';
+import { processSteps, technologyGroups } from '../data/profile';
 
 afterEach(() => { cleanup(); window.history.replaceState(null, '', '/'); });
 
@@ -29,10 +30,10 @@ describe('Multilingual pages', () => {
 
   it('translates all sections, accessible labels, filters and contact messages', () => {
     const { container } = render(<LanguageContext.Provider value="en"><App /></LanguageContext.Provider>);
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('I turn ideas into digital experiences that deliver results.');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Websites and landing pages that make it easy to get in touch.');
     expect(screen.getByRole('heading', { name: "I'm Marcelo Henrique." })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Technology that serves the idea.' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Landing pages, websites and custom web projects.' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'What do you need to build?' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Great work starts with a clear process.' })).toBeInTheDocument();
     expect(within(container.querySelector('#inicio')!).getByRole('link', { name: /Request a quote/ })).toHaveAttribute('href', expect.stringContaining('Hi%20Marcelo'));
     expect(container.textContent).not.toMatch(/Recife|Pernambuco|Pausar efeitos|Minha atuação|O objetivo|Ver projeto|Todos os direitos/);
@@ -52,8 +53,14 @@ describe('Multilingual pages', () => {
 
   it('has translations for the descriptions and goals in the existing data', () => {
     const copy = [
-      ...projects.flatMap(project => [project.description, project.focus, project.role]),
-      ...services.flatMap(service => [service.title, service.description, service.inquiry, ...service.deliverables]),
+      ...projects.flatMap(project => [project.description, project.previewAlt, project.focus, project.role]),
+      ...services.flatMap(service => [service.title, service.cta, service.description, service.inquiry, ...service.deliverables]),
+      ...technologyGroups.flatMap(group => [group.title, group.description]),
+      ...Object.values(servicePages).flatMap(detail => [
+        detail.title, detail.description, ...detail.headline, detail.introduction, detail.benefitsTitle,
+        ...detail.benefits.flat(), detail.process, ...detail.closing,
+        ...detail.questions.flatMap(item => [item.question, item.answer]),
+      ]),
       ...processSteps.flatMap(step => [step.title, step.description]),
       ...serviceFaq.flatMap(item => [item.question, item.answer]),
     ];
@@ -89,7 +96,15 @@ describe('Multilingual pages', () => {
       expect(screen.getByText(translate(item.question, language))).toBeInTheDocument();
       expect(screen.getByText(translate(item.answer, language))).toBeInTheDocument();
     });
-    expect(container.querySelectorAll('.service-faq-list details')).toHaveLength(6);
+    expect(container.querySelectorAll('.service-faq-list details')).toHaveLength(9);
+    const marks = container.querySelectorAll('.google-search-mark');
+    expect(marks).toHaveLength(2);
+    expect(marks[0].closest('.search-example')).not.toBeNull();
+    expect(marks[1].closest('#busca-google summary')).not.toBeNull();
+    for (const mark of marks) {
+      expect(mark).toHaveAttribute('alt', '');
+      expect(mark).toHaveAttribute('loading', 'lazy');
+    }
     expect(document.querySelectorAll('meta[property="og:locale:alternate"]')).toHaveLength(1);
   });
 

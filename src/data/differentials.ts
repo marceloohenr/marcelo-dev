@@ -17,20 +17,20 @@ export const differentials: Differential[] = [
   },
   {
     id: 'clareza-na-estrutura',
-    title: 'Estrutura pensada com clareza',
-    description: 'As seções são organizadas para a pessoa entender rápido o que está sendo apresentado.',
+    title: 'Navegação simples',
+    description: 'Organizo as informações para que o visitante encontre o que procura sem dar voltas.',
     icon: LayoutTemplate,
   },
   {
     id: 'visual-que-passa-confianca',
-    title: 'Visual que valoriza o projeto',
-    description: 'O layout é construído para destacar o que importa e deixar a navegação mais agradável.',
+    title: 'Identidade da sua marca',
+    description: 'Escolho cores, fontes e imagens que combinam com a sua marca e destacam seus serviços.',
     icon: Sparkles,
   },
   {
     id: 'desktop-e-mobile-bem-resolvidos',
-    title: 'Desktop e mobile bem resolvidos',
-    description: 'A interface é ajustada para funcionar bem tanto no celular quanto em telas maiores.',
+    title: 'Do celular ao computador',
+    description: 'Ajusto textos, imagens e botões para facilitar a leitura e o uso em cada tela.',
     icon: MonitorSmartphone,
   },
 ];

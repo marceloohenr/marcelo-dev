@@ -1,5 +1,67 @@
 # SEO e idiomas - validacao local
 
+## Refinamento comercial: seis URLs
+
+Esta seção substitui as instruções anteriores sobre URLs, sitemap e medição.
+O registro de páginas gera os arquivos HTML, as rotas PT/EN e o sitemap.
+Os links entre idiomas mantêm o serviço, os parâmetros e a âncora.
+
+| Intenção | Português | Inglês |
+| --- | --- | --- |
+| Desenvolvedor web freelancer, portfólio, catálogos digitais e sistemas web | `/` | `/en/` |
+| Criação de sites profissionais para empresas | `/criacao-de-sites/` | `/en/business-websites/` |
+| Criação de landing pages para campanhas e agendamentos | `/criacao-de-landing-pages/` | `/en/landing-pages/` |
+
+Cada par tem canonical próprio por idioma, hreflang recíproco e x-default na página
+equivalente em PT. O atendimento online em Recife e Pernambuco fica na FAQ em
+português, não como endereço físico. Não há páginas regionais duplicadas.
+
+### Publicação futura, somente quando autorizada
+
+1. Confirmar o domínio e a raiz do portfólio. Verificar se o servidor resolve
+   cada diretório no respectivo index.html, normaliza URLs sem barra e responde
+   404 para páginas inexistentes. Não aplicar um fallback geral para a home.
+2. Depois da publicação, conferir o HTML de cada rota em acesso direto, a
+   URL canônica, as imagens, o idioma e as respostas de robots.txt e sitemap.xml.
+3. No Search Console, confirmar a propriedade de marcelodev.online, sem remover
+   registros DNS válidos. Enviar https://marcelodev.online/sitemap.xml e
+   inspecionar as seis páginas. A inspeção não garante indexação nem posição.
+4. Comparar períodos equivalentes por página, consulta e dispositivo. Acompanhar
+   impressões, cliques, taxa de cliques e posição média. Separar termos de
+   contratação, consultas regionais e buscas pela marca. Não estimar vendas
+   com esses dados. Só expandir serviços ou cases com conteúdo próprio.
+
+### Medição opcional
+
+Sem ID válido não há controle de medição nem carregamento do GA4. Antes de
+configurar `VITE_GA4_MEASUREMENT_ID` no build, revisar a informação de
+privacidade, as finalidades e a retenção com o responsável pelo site.
+Desativar no fluxo da Web a medição automática de cliques de saída para que
+o GA4 não capture o endereço wa.me com telefone e texto. Conferir também os
+parâmetros de URL e a configuração de coleta automática antes de habilitar.
+
+O consentimento no rodapé vale somente para o documento atual. Desmarcar
+desliga a medição e remove o listener; não apaga dados já enviados. Isso
+limita a leitura de origem e de jornadas entre páginas. Em uma propriedade
+de teste, conferir a rede e o DebugView: nenhuma tag antes da escolha,
+nenhum evento depois de revogar, nenhum telefone, texto ou URL de contato.
+
+| Evento | Significado |
+| --- | --- |
+| whatsapp_click | Clique para abrir o WhatsApp |
+| budget_request_click | Clique explícito para solicitar orçamento |
+| service_cta_click | Acesso a detalhes ou pedido vinculado a um serviço |
+| portfolio_project_click | Acesso ao site externo de um projeto |
+
+Usar page_id, language, placement e, quando houver, service_id e project_id
+como dimensões. Um clique em um orçamento de serviço pode produzir três
+eventos distintos. Não somá-los como leads. Não há formulário, confirmação
+de envio pelo WhatsApp, venda confirmada ou medição de receita.
+
+Referências: [páginas localizadas](https://developers.google.com/search/docs/specialty/international/localized-versions?hl=pt-br),
+[medição otimizada](https://support.google.com/analytics/answer/9216061?hl=pt-BR)
+e [dados pessoais no Analytics](https://support.google.com/analytics/answer/6366371?hl=pt-BR).
+
 ## Atualizacao comercial de 27/12/2026
 
 Esta secao substitui os numeros e a regra regional do relatorio de setembro.

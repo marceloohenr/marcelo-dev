@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { navigationItems, siteMetadata } from '../data/site';
+import { pagePath } from '../data/pages';
+import { services } from '../data/services';
 import { contactInfo } from '../data/contact';
 import { buildWhatsappUrl } from '../utils/contact';
 import BrandMark from './BrandMark';
@@ -10,7 +12,11 @@ import { useLanguage } from '../i18n/LanguageContext';
 const desktopIds = new Set(['projetos', 'servicos', 'stack', 'sobre', 'processo', 'contato']);
 
 export default function Navbar() {
-  const { t } = useLanguage();
+  const { t, language, page } = useLanguage();
+  const service = services.find(item => item.id === page);
+  const home = pagePath('home', language);
+  const destination = (id: string) =>
+    page === 'home' || id === 'contato' || id === 'duvidas' ? '#' + id : home + '#' + id;
   const [isScrolled, setIsScrolled] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('inicio');
@@ -122,21 +128,21 @@ export default function Navbar() {
     <header className={`navbar ${isScrolled ? 'navbar-scrolled' : ''}`}>
       <div className="reading-progress" aria-hidden="true" ref={progressRef} />
       <div className="content-shell navbar-bar">
-        <a className="brand-link" href="#inicio">
+        <a className="brand-link" href={page === 'home' ? '#inicio' : home}>
           <BrandMark />
           <span className="nav-brand-name">{siteMetadata.personName}<small>{t(siteMetadata.role)}</small></span>
           <span className="sr-only">{t('Início')}</span>
         </a>
         <nav aria-label={t('Navegação principal')} className="navbar-desktop">
-          {navigationItems.filter(item => desktopIds.has(item.id)).map(item => <a key={item.id} href={`#${item.id}`} className="nav-link" aria-current={activeSection === item.id ? 'location' : undefined}>{t(item.label)}</a>)}
+          {navigationItems.filter(item => desktopIds.has(item.id)).map(item => <a key={item.id} href={destination(item.id)} className="nav-link" aria-current={activeSection === item.id ? 'location' : undefined}>{t(item.label)}</a>)}
         </nav>
-        <div className="navbar-actions"><LanguageSwitcher /><a href={buildWhatsappUrl(contactInfo.whatsappNumber, t(siteMetadata.budgetMessage))} target="_blank" rel="noopener noreferrer" className="nav-cta">{t('Vamos conversar')} <ArrowUpRight size={16} aria-hidden="true" /></a>
+        <div className="navbar-actions"><LanguageSwitcher /><a data-service={service?.id} href={buildWhatsappUrl(contactInfo.whatsappNumber, t(service?.inquiry ?? siteMetadata.budgetMessage))} target="_blank" rel="noopener noreferrer" className="nav-cta">{t('Vamos conversar')} <ArrowUpRight size={16} aria-hidden="true" /></a>
         <button ref={triggerRef} type="button" className="menu-trigger" aria-label={t('Abrir menu')} aria-expanded={isOpen} aria-controls="menu-mobile" onClick={() => setIsOpen(true)}><Menu size={22} aria-hidden="true" /></button></div>
       </div>
       {isOpen && <div className="mobile-menu-backdrop" onClick={() => setIsOpen(false)}>
         <div ref={panelRef} id="menu-mobile" role="dialog" aria-modal="true" aria-labelledby="menu-title" className="mobile-menu-panel" onClick={event => event.stopPropagation()}>
           <div className="mobile-menu-top"><p id="menu-title" className="eyebrow">{t('Explore o portfólio')}</p><button className="menu-trigger" type="button" aria-label={t('Fechar menu')} onClick={() => setIsOpen(false)}><X size={24} aria-hidden="true" /></button></div>
-          <nav aria-label={t('Navegação mobile')}>{navigationItems.map((item, index) => <a key={item.id} href={`#${item.id}`} aria-current={activeSection === item.id ? 'location' : undefined} onClick={() => { destinationRef.current = item.id; setIsOpen(false); }}><span>0{index + 1}</span>{t(item.label)}<ArrowUpRight size={18} aria-hidden="true" /></a>)}</nav>
+          <nav aria-label={t('Navegação mobile')}>{navigationItems.map((item, index) => <a key={item.id} href={destination(item.id)} aria-current={activeSection === item.id ? 'location' : undefined} onClick={() => { destinationRef.current = destination(item.id).startsWith('#') ? item.id : null; setIsOpen(false); }}><span>0{index + 1}</span>{t(item.label)}<ArrowUpRight size={18} aria-hidden="true" /></a>)}</nav>
           <p className="mobile-menu-caption">Marcelo Henrique · {t('Brasil e mundo')}</p>
         </div>
       </div>}

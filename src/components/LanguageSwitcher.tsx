@@ -1,11 +1,11 @@
 import { Check, Languages } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '../i18n/LanguageContext';
-import { languagePath } from '../i18n/language';
+import { pagePath } from '../data/pages';
 import { locales, supportedLanguages } from '../i18n/locales';
 
 export default function LanguageSwitcher() {
-  const { language, t } = useLanguage();
+  const { language, page, t } = useLanguage();
   const [suffix, setSuffix] = useState('');
   const detailsRef = useRef<HTMLDetailsElement>(null);
   useEffect(() => {
@@ -35,7 +35,7 @@ export default function LanguageSwitcher() {
         <Languages size={16} aria-hidden="true" /><span>{language.toUpperCase()}</span>
       </summary>
       <nav className="language-options" aria-label={t('Idiomas')}>
-        {supportedLanguages.map(code => <a key={code} href={`${languagePath(code)}${suffix}`} hrefLang={code} lang={locales[code].htmlLang} aria-current={code === language ? 'page' : undefined}>
+        {supportedLanguages.map(code => <a key={code} href={`${pagePath(page, code)}${suffix}`} hrefLang={code} lang={locales[code].htmlLang} aria-current={code === language ? 'page' : undefined}>
           {locales[code].label}{code === language && <Check size={14} aria-hidden="true" />}
         </a>)}
       </nav>
