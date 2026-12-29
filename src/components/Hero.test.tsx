@@ -99,6 +99,38 @@ describe('Hero', () => {
     expect(track.style.getPropertyValue('--scene')).toBe('');
   });
 
+  it('also smooths the phone and laptop on touch screens and stops on unmount', () => {
+    const motion = Object.assign(new EventTarget(), { matches: false });
+    vi.stubGlobal('matchMedia', (query: string) => query.includes('reduced-motion') ? motion : { matches: true });
+    vi.stubGlobal('innerHeight', 800);
+    vi.stubGlobal('scrollY', 0);
+    let pending: FrameRequestCallback | undefined;
+    vi.stubGlobal('requestAnimationFrame', (callback: FrameRequestCallback) => {
+      pending = callback;
+      return 1;
+    });
+    vi.stubGlobal('cancelAnimationFrame', () => { pending = undefined; });
+    const { container, unmount } = render(<ResponsiveShowcase />);
+    const stage = container.querySelector<HTMLElement>('.device-stage')!;
+    vi.spyOn(stage, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 800, 360, 320));
+    vi.spyOn(stage, 'offsetHeight', 'get').mockReturnValue(320);
+    const progress = () => Number(stage.style.getPropertyValue('--scene'));
+    fireEvent.resize(window);
+    pending?.(16);
+    expect(progress()).toBe(0);
+    vi.stubGlobal('scrollY', 112);
+    fireEvent.scroll(window);
+    pending?.(32);
+    const first = progress();
+    expect(first).toBeGreaterThan(0);
+    pending?.(48);
+    expect(progress()).toBeGreaterThan(first);
+    expect(progress()).toBeLessThan(.25);
+    unmount();
+    expect(pending).toBeUndefined();
+    expect(stage.style.getPropertyValue('--scene')).toBe('');
+  });
+
   it('keeps the real portrait and illustrated logo below the fold', () => {
     render(<About />);
     const portrait = screen.getByRole('img', { name: 'Retrato de Marcelo Henrique' });

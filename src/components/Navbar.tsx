@@ -59,27 +59,44 @@ export default function Navbar() {
       .map(item => document.getElementById(item.id))
       .filter((element): element is HTMLElement => element !== null)
       .reverse();
+    let positions: { id: string; top: number }[] = [];
+    let pageHeight = 0;
+    let active = 'inicio';
+    let scrolled = false;
     const update = () => {
       frame = 0;
-      setIsScrolled(window.scrollY > 24);
-      const probe = Math.min(window.innerHeight * 0.2, 180);
-      const remaining = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = remaining > 0 ? Math.min(1, Math.max(0, window.scrollY / remaining)) : 0;
-      const current = sections.find(section => section.getBoundingClientRect().top <= probe);
-      setActiveSection(current?.id ?? 'inicio');
+      const y = window.scrollY;
+      if (!positions.length || !observer) {
+        positions = sections.map(section => ({ id: section.id, top: section.getBoundingClientRect().top + y }));
+        pageHeight = document.documentElement.scrollHeight;
+      }
+      const probe = y + Math.min(window.innerHeight * 0.2, 180);
+      const remaining = pageHeight - window.innerHeight;
+      const progress = remaining > 0 ? Math.min(1, Math.max(0, y / remaining)) : 0;
+      const current = positions.find(section => section.top <= probe)?.id ?? 'inicio';
+      if (current !== active) {
+        active = current;
+        setActiveSection(active);
+      }
+      if (scrolled !== (y > 24)) {
+        scrolled = y > 24;
+        setIsScrolled(scrolled);
+      }
       if (progressRef.current) progressRef.current.style.transform = `scaleX(${progress})`;
     };
     const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
-    const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(schedule) : null;
+    const invalidate = () => { positions = []; schedule(); };
+    const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(invalidate) : null;
     observer?.observe(document.body);
+    sections.forEach(section => observer?.observe(section));
     schedule();
     window.addEventListener('scroll', schedule, { passive: true });
-    window.addEventListener('resize', schedule);
+    window.addEventListener('resize', invalidate);
     return () => {
       observer?.disconnect();
       cancelAnimationFrame(frame);
       window.removeEventListener('scroll', schedule);
-      window.removeEventListener('resize', schedule);
+      window.removeEventListener('resize', invalidate);
     };
   }, []);
 

@@ -1,8 +1,8 @@
 import { useEffect, useRef } from 'react';
+import { followScroll } from '../utils/motion';
 import { useReducedMotion } from './useReducedMotion';
 
 const clamp = (value: number) => Math.min(1, Math.max(0, value));
-const followTimeMs = 48;
 
 export function useLaptopScene(mode: 'opening' | 'devices' = 'opening') {
   const stageRef = useRef<HTMLDivElement>(null);
@@ -41,19 +41,14 @@ export function useLaptopScene(mode: 'opening' | 'devices' = 'opening') {
         }
       }
       const target = clamp((window.scrollY - start) / distance);
-      const delta = target - progress;
-      if (!measuring && delta === 0) return;
-
-      // Fill gaps between touch scroll events without delaying jumps to other sections.
-      if (pin && touch.matches && !measuring && Math.abs(delta) > .0005 && Math.abs(delta) < .5) {
-        const elapsed = lastTime ? Math.min(time - lastTime, 32) : 1000 / 60;
-        progress += delta * (1 - Math.exp(-elapsed / followTimeMs));
-        lastTime = time;
-        frame = requestAnimationFrame(update);
-      } else {
-        progress = target;
+      if (!measuring && target === progress) {
         lastTime = 0;
+        return;
       }
+      const elapsed = lastTime ? time - lastTime : 1000 / 60;
+      progress = touch.matches && !measuring ? followScroll(progress, target, elapsed) : target;
+      lastTime = progress !== target ? time : 0;
+      if (progress !== target) frame = requestAnimationFrame(update);
       if (camera) {
         // Once the lid is open, only the camera and storefront need to move.
         track.style.setProperty('--scene', Math.min(.5, progress).toFixed(4));
@@ -80,8 +75,8 @@ export function useLaptopScene(mode: 'opening' | 'devices' = 'opening') {
     if (pin) sizes?.observe(pin);
     if (copy) sizes?.observe(copy);
     window.addEventListener('scroll', schedule, { passive: true });
-    // The sticky track uses svh. Browser chrome resizing alone doesn't change its geometry.
-    if (!pin || !sizes) window.addEventListener('resize', resize);
+    // On phones the browser bars resize the viewport even when neither scene moved.
+    if (!sizes || (!pin && !touch.matches)) window.addEventListener('resize', resize);
     update(0);
     return () => {
       cancelAnimationFrame(frame);

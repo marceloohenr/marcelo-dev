@@ -59,6 +59,42 @@ describe('adaptive project stack', () => {
     expect(unsubscribe).toHaveBeenCalledWith('resize', expect.any(Function));
   });
 
+  it('interpolates touch depth without remeasuring cards between scrolls', () => {
+    const motion = Object.assign(new EventTarget(), { matches: false });
+    vi.stubGlobal('matchMedia', (query: string) => query.includes('reduced-motion') ? motion : { matches: true });
+    vi.stubGlobal('innerHeight', 800);
+    let pending: FrameRequestCallback | undefined;
+    vi.stubGlobal('requestAnimationFrame', (callback: FrameRequestCallback) => {
+      pending = callback;
+      return 1;
+    });
+    vi.stubGlobal('cancelAnimationFrame', () => { pending = undefined; });
+    const tick = (time: number) => {
+      const callback = pending;
+      pending = undefined;
+      callback?.(time);
+    };
+    render(<Projects />);
+    const [first, second, ...rest] = screen.getAllByRole('article');
+    const scale = () => Number(first.style.getPropertyValue('--stack-scale'));
+    const next = vi.spyOn(second, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 800));
+    rest.forEach(card => vi.spyOn(card, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 1600)));
+    tick(16);
+    next.mockReturnValue(new DOMRect(0, 540));
+    fireEvent.scroll(window);
+    tick(32);
+    const initialScale = scale();
+    expect(initialScale).toBeLessThan(1);
+    expect(initialScale).toBeGreaterThan(.997);
+    next.mockClear();
+    tick(48);
+    expect(scale()).toBeLessThan(initialScale);
+    for (let time = 64; time < 600; time += 16) tick(time);
+    expect(scale()).toBe(.997);
+    expect(next).not.toHaveBeenCalled();
+    expect(pending).toBeUndefined();
+  });
+
   it('recedes on scroll in a short viewport and restores depth on the way back', async () => {
     vi.stubGlobal('innerHeight', 568);
     vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(640);

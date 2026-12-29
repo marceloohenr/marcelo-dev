@@ -13,7 +13,7 @@ const Reveal = ({ children, className = '', delay = 0, style }: RevealProps) => 
   const mergedStyle = {
     ...(style ?? {}),
     // Permite controlar o atraso da animação sem repetir CSS em cada seção.
-    ...(delay > 0 ? { transitionDelay: `${delay}ms` } : {}),
+    ...(delay > 0 ? { '--reveal-delay': `${delay}ms` } : {}),
   } as CSSProperties;
 
   return (

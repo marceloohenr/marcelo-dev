@@ -1,10 +1,32 @@
 import { useEffect, useRef, useState } from 'react';
 import { useReducedMotion } from './useReducedMotion';
 
-export const useRevealOnScroll = <T extends HTMLElement>(
-  threshold = 0.14,
-  rootMargin = '0px 0px -12% 0px'
-) => {
+const pending = new Map<Element, () => void>();
+let observer: IntersectionObserver | undefined;
+
+function observeEntrance(element: Element, reveal: () => void) {
+  observer ??= new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) pending.get(entry.target)?.();
+    }
+  }, { rootMargin: '0px 0px 48px' });
+  const stop = () => {
+    if (!pending.delete(element)) return;
+    observer?.unobserve(element);
+    if (!pending.size) {
+      observer?.disconnect();
+      observer = undefined;
+    }
+  };
+  pending.set(element, () => {
+    stop();
+    reveal();
+  });
+  observer.observe(element);
+  return stop;
+}
+
+export const useRevealOnScroll = <T extends HTMLElement>() => {
   const ref = useRef<T | null>(null);
   const reducedMotion = useReducedMotion();
   // The server and first client render always expose the content.
@@ -21,26 +43,11 @@ export const useRevealOnScroll = <T extends HTMLElement>(
     }
 
     setIsVisible(false);
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entered.current = true;
-            setIsVisible(true);
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      {
-        root: null,
-        rootMargin,
-        threshold,
-      }
-    );
-
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, [reducedMotion, rootMargin, threshold]);
+    return observeEntrance(element, () => {
+      entered.current = true;
+      setIsVisible(true);
+    });
+  }, [reducedMotion]);
 
   return { ref, isVisible };
 };
