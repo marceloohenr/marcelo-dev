@@ -261,7 +261,7 @@ export const englishMessages: Record<string, string> = {
   'Catálogo da Monopólio Pods com modelos e filtros de produtos.': 'Monopólio Pods catalog with product models and filters.',
   'Vitrine da Cosme Rações com busca e categorias de produtos para pets.': 'Cosme Rações storefront with search and pet product categories.',
   'Vitrine de roupas da Nuvle com destaques da coleção.': 'Nuvle clothing storefront featuring pieces from the collection.',
-  'Página de Gabriela Mendes sobre atendimento em nutrição infantil.': 'Gabriela Mendes website presenting her pediatric nutrition services.',
+  'Página inicial com retrato da nutricionista Gabriela Mendes e botão para agendar uma consulta.': 'Homepage featuring a portrait of nutritionist Gabriela Mendes and a button to book a consultation.',
   'Landing page com as especialidades de Ronaldo Leão e acesso direto ao agendamento de consultas.': 'A landing page featuring Ronaldo Leão’s specialties and a direct link to book a consultation.',
   'Ajudar o paciente a escolher o atendimento e marcar uma consulta': 'Help patients choose a service and book an appointment',
   'Vitrine de moda que apresenta a coleção da Nuvle e destaca cada peça com a identidade da marca.': 'A fashion storefront that showcases Nuvle’s collection and gives each piece the brand’s distinctive look.',
