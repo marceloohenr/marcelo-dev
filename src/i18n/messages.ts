@@ -247,6 +247,7 @@ export const englishMessages: Record<string, string> = {
   'Organizo os títulos, as descrições e o conteúdo de cada página para que os buscadores entendam o que você oferece e seus clientes encontrem respostas.': 'I organize page titles, descriptions and content to help search engines understand what you offer and customers find answers.',
   'Exemplo ilustrativo, não é um resultado real.': 'Illustration only, not an actual search result.',
   'Busca no Google': 'Google search',
+  'Repetir animação da busca': 'Replay search animation',
   'criação de site profissional': 'business web design',
   'Sites profissionais para empresas': 'Business websites for companies',
   'Conheça os projetos, veja os serviços e solicite um orçamento.': 'Browse projects, explore services and request a quote.',
